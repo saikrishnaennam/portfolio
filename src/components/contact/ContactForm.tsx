@@ -74,7 +74,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {status === "success" && (
-        <div className="p-4 rounded-xs bg-[#C4FF4D]/10 border border-[#C4FF4D] text-[#C4FF4D] flex items-start gap-3">
+        <div className="p-4 rounded-xl liquid-glass border border-[#C4FF4D]/60 bg-[#C4FF4D]/10 text-[#C4FF4D] flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="font-mono text-xs">
             <span className="font-bold block mb-0.5">TRANSMISSION CONFIRMED</span>
@@ -84,7 +84,7 @@ export function ContactForm() {
       )}
 
       {status === "error" && (
-        <div className="p-4 rounded-xs bg-red-500/10 border border-red-500 text-red-400 flex items-start gap-3">
+        <div className="p-4 rounded-xl liquid-glass border border-red-500/60 bg-red-500/10 text-red-400 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="font-mono text-xs">
             <span className="font-bold block mb-0.5">DISPATCH FAILED</span>
@@ -105,7 +105,7 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
             placeholder="e.g. John Doe"
             disabled={status === "submitting"}
-            className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
           />
         </div>
 
@@ -120,7 +120,7 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="e.g. john@company.com"
             disabled={status === "submitting"}
-            className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
           />
         </div>
       </div>
@@ -136,7 +136,7 @@ export function ContactForm() {
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
           placeholder="e.g. Backend Engineering Role / Architectural Inquiry"
           disabled={status === "submitting"}
-          className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+          className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
         />
       </div>
 
@@ -151,7 +151,7 @@ export function ContactForm() {
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Describe your engineering requirements, project scope, or opportunity..."
           disabled={status === "submitting"}
-          className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs p-3.5 font-mono text-xs text-[#F4F5F1] outline-none transition-colors resize-none leading-relaxed"
+          className="w-full liquid-glass-inset rounded-xl p-4 font-mono text-xs text-[#F4F5F1] outline-none transition-all resize-none leading-relaxed"
         />
       </div>
 

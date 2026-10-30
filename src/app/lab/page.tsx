@@ -27,9 +27,9 @@ export default function LabPage() {
         />
 
         {/* Technical Environment Notice */}
-        <div className="mb-12 p-4 rounded-xs bg-[#101411] border border-[#252B26] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+        <div className="mb-12 p-4 rounded-2xl liquid-glass border border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs shadow-lg">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-6 h-6 rounded-xs bg-[#171D18] border border-[#252B26] text-[#C4FF4D]">
+            <span className="flex items-center justify-center w-7 h-7 rounded-lg liquid-glass-pill border border-white/15 text-[#C4FF4D]">
               <Activity className="w-3.5 h-3.5" />
             </span>
             <span className="text-[#F4F5F1]">SIMULATION ENVIRONMENT: ISOLATED & CLIENT-SIDE</span>

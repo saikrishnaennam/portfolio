@@ -50,7 +50,7 @@ export default function AboutPage() {
                   with zero discrepancies, unifying multi-site lead ingestion pipelines with strict bot mitigations,
                   and building high-concurrency educational platforms.
                 </p>
-                <p className="border-l-2 border-[#C4FF4D] pl-4 text-[#F4F5F1] font-mono text-sm py-1 italic bg-[#171D18]/50">
+                <p className="border-l-2 border-[#C4FF4D] pl-4 text-[#F4F5F1] font-mono text-sm py-2 italic liquid-glass-inset rounded-r-lg">
                   &ldquo;{profileData.philosophy}&rdquo;
                 </p>
               </div>
@@ -62,28 +62,28 @@ export default function AboutPage() {
                 <span>HOW I APPROACH ENGINEERING PROBLEMS</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                <div className="p-4 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
                   <span className="font-mono text-xs text-[#C4FF4D] block mb-1">01 // DOMAIN MODELING</span>
                   <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Relational Integrity First</h4>
                   <p className="text-xs text-[#929991] leading-relaxed">
                     Prioritizing normalized schemas, strict foreign key constraints, and deterministic transactional boundaries in MySQL before writing API routes.
                   </p>
                 </div>
-                <div className="p-4 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
                   <span className="font-mono text-xs text-[#C4FF4D] block mb-1">02 // DEFENSIVE CONTRACTS</span>
                   <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Strict Input Validation</h4>
                   <p className="text-xs text-[#929991] leading-relaxed">
                     Treating every client request as potentially untrusted with thorough schema validation, bot verification, and centralized error sanitization.
                   </p>
                 </div>
-                <div className="p-4 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
                   <span className="font-mono text-xs text-[#C4FF4D] block mb-1">03 // ISOLATED LOGIC</span>
                   <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Pure Calculation Engines</h4>
                   <p className="text-xs text-[#929991] leading-relaxed">
                     Decoupling business computation rules (like salary engines or placement grading) from HTTP controllers for testability and portability.
                   </p>
                 </div>
-                <div className="p-4 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
                   <span className="font-mono text-xs text-[#C4FF4D] block mb-1">04 // AUDITABLE STATE</span>
                   <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">State Machines & Audit Logs</h4>
                   <p className="text-xs text-[#929991] leading-relaxed">
@@ -141,7 +141,7 @@ export default function AboutPage() {
             </Card>
 
             {/* Quick CTAs */}
-            <div className="p-6 rounded-sm bg-[#171D18] border border-[#252B26] space-y-4">
+            <div className="liquid-glass-elevated rounded-2xl p-6 border border-white/10 space-y-4">
               <span className="font-mono text-xs text-[#C4FF4D] block uppercase">Next Steps</span>
               <h4 className="text-base font-bold text-[#F4F5F1]">
                 Inspect production architecture case studies

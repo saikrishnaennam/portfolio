@@ -27,7 +27,7 @@ export default function ExperiencePage() {
 
         <div className="relative mt-16 max-w-4xl mx-auto">
           {/* Vertical Timeline Guide Line */}
-          <div className="absolute top-4 bottom-4 left-4 sm:left-1/2 -ml-[1px] w-[2px] bg-[#252B26]" />
+          <div className="absolute top-4 bottom-4 left-4 sm:left-1/2 -ml-[1px] w-[2px] bg-gradient-to-b from-[#C4FF4D]/40 via-white/10 to-[#C4FF4D]/20" />
 
           <div className="space-y-12">
             {experienceData.map((exp, idx) => {
@@ -41,8 +41,8 @@ export default function ExperiencePage() {
                   }`}
                 >
                   {/* Timeline Node Dot */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#101411] border-2 border-[#C4FF4D] flex items-center justify-center z-10 shadow-[0_0_12px_rgba(196,255,77,0.4)]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#C4FF4D]" />
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full liquid-glass-pill border-2 border-[#C4FF4D] flex items-center justify-center z-10 shadow-[0_0_18px_rgba(196,255,77,0.6)]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#C4FF4D] animate-ping" />
                   </div>
 
                   {/* Content Card */}
@@ -81,7 +81,7 @@ export default function ExperiencePage() {
                       </p>
 
                       {/* Achievements */}
-                      <div className="space-y-2 mb-4 pt-3 border-t border-[#252B26]">
+                      <div className="space-y-2 mb-4 pt-3 border-t border-white/[0.08]">
                         <span className="font-mono text-[10px] uppercase tracking-wider text-[#C4FF4D] block">
                           Verified Deliverables:
                         </span>
@@ -94,7 +94,7 @@ export default function ExperiencePage() {
                       </div>
 
                       {/* Tech Badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#252B26]">
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.08]">
                         {exp.technologies.map((tech) => (
                           <Badge key={tech} variant="tech">
                             {tech}

@@ -55,7 +55,7 @@ export default function ExpertisePage() {
             >
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xs bg-[#171D18] border border-[#252B26] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl liquid-glass border border-white/10 flex items-center justify-center shadow-inner">
                     {iconMap[skill.id] || <Server className="w-5 h-5 text-[#C4FF4D]" />}
                   </div>
                   <h3 className="text-base font-display font-bold text-[#F4F5F1] leading-snug">
@@ -85,7 +85,7 @@ export default function ExpertisePage() {
 
               <div>
                 {/* Technologies */}
-                <div className="pt-4 border-t border-[#252B26] mb-4">
+                <div className="pt-4 border-t border-white/[0.08] mb-4">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#929991] block mb-2">
                     Technologies & Frameworks:
                   </span>
@@ -100,7 +100,7 @@ export default function ExpertisePage() {
 
                 {/* Project References */}
                 {skill.projectReferences.length > 0 && skill.projectReferences[0].slug && (
-                  <div className="pt-3 border-t border-[#252B26]">
+                  <div className="pt-3 border-t border-white/[0.08]">
                     <span className="font-mono text-[10px] text-[#929991] block mb-1">
                       Applied in:
                     </span>
@@ -123,9 +123,10 @@ export default function ExpertisePage() {
         </div>
 
         {/* Lab CTA */}
-        <div className="mt-20 p-8 sm:p-12 rounded-sm bg-[#101411] border border-[#252B26] text-center max-w-4xl mx-auto relative overflow-hidden">
+        <div className="mt-20 p-8 sm:p-12 rounded-3xl liquid-glass-elevated border border-white/15 text-center max-w-4xl mx-auto relative overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           <div className="relative z-10 space-y-4">
-            <span className="font-mono text-xs text-[#C4FF4D] uppercase tracking-widest block">
+            <span className="font-mono text-xs text-[#C4FF4D] uppercase tracking-widest block font-bold">
               // INTERACTIVE TECHNICAL PLAYGROUND
             </span>
             <h3 className="text-2xl sm:text-3xl font-display font-bold text-[#F4F5F1]">

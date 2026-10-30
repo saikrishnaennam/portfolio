@@ -145,7 +145,7 @@ export function APIPlayground() {
 
   return (
     <Card variant="surface" showCornerTicks cornerLabel="LAB_04 // API_EXPLORER" className="p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#252B26]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] mb-1">
             <Terminal className="w-4 h-4" />
@@ -161,10 +161,10 @@ export function APIPlayground() {
             <button
               key={idx}
               onClick={() => handleSelectPreset(idx)}
-              className={`px-2.5 py-1 rounded-xs font-mono text-[11px] uppercase transition-colors ${
+              className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase transition-all ${
                 selectedIdx === idx
-                  ? "bg-[#C4FF4D] text-[#080A09] font-bold"
-                  : "bg-[#171D18] text-[#929991] hover:text-[#F4F5F1] border border-[#252B26]"
+                  ? "liquid-btn-primary font-bold shadow-[0_0_12px_rgba(196,255,77,0.35)]"
+                  : "liquid-glass text-[#929991] hover:text-[#F4F5F1] border border-white/10"
               }`}
             >
               {p.method} {p.path.split("/").pop()}
@@ -178,14 +178,14 @@ export function APIPlayground() {
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center gap-2">
             <span
-              className={`px-2.5 py-1.5 rounded-xs font-mono text-xs font-bold ${
+              className={`px-3 py-1.5 rounded-lg font-mono text-xs font-bold ${
                 currentPreset.method === "GET"
-                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/40"
                   : currentPreset.method === "POST"
-                  ? "bg-green-500/20 text-[#C4FF4D] border border-green-500/30"
+                  ? "bg-green-500/20 text-[#C4FF4D] border border-green-500/40"
                   : currentPreset.method === "PATCH"
-                  ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-                  : "bg-red-500/20 text-red-400 border border-red-500/30"
+                  ? "bg-amber-500/20 text-amber-400 border border-amber-500/40"
+                  : "bg-red-500/20 text-red-400 border border-red-500/40"
               }`}
             >
               {currentPreset.method}
@@ -194,7 +194,7 @@ export function APIPlayground() {
               type="text"
               readOnly
               value={currentPreset.path}
-              className="flex-1 bg-[#171D18] border border-[#252B26] rounded-xs px-3 py-1.5 font-mono text-xs text-[#F4F5F1] outline-none"
+              className="flex-1 liquid-glass-inset rounded-xl px-4 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
             />
             <Button onClick={handleExecute} disabled={loading} variant="primary" size="sm" icon={<Play className="w-3 h-3" />}>
               Send
@@ -211,15 +211,15 @@ export function APIPlayground() {
               value={requestBody}
               onChange={(e) => setRequestBody(e.target.value)}
               placeholder={currentPreset.method === "GET" ? "// No request body required for GET requests" : ""}
-              className="w-full bg-[#080A09] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs p-3 font-mono text-xs text-[#F4F5F1] outline-none resize-none leading-relaxed"
+              className="w-full liquid-glass-inset rounded-xl p-4 font-mono text-xs text-[#F4F5F1] outline-none resize-none leading-relaxed"
             />
           </div>
         </div>
 
         {/* Response Pane */}
-        <div className="lg:col-span-6 flex flex-col justify-between bg-[#080A09] border border-[#252B26] rounded-xs p-4">
+        <div className="lg:col-span-6 flex flex-col justify-between liquid-glass-elevated border border-white/10 rounded-xl p-5">
           <div>
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#252B26] font-mono text-xs">
+            <div className="flex items-center justify-between pb-2 mb-3 border-b border-white/[0.08] font-mono text-xs">
               <div className="flex items-center gap-2">
                 <span className="text-[#929991]">RESPONSE:</span>
                 {response && (
@@ -245,7 +245,7 @@ export function APIPlayground() {
             </pre>
           </div>
 
-          <div className="pt-3 border-t border-[#252B26] font-mono text-[10px] text-[#929991] flex items-center justify-between">
+          <div className="pt-3 border-t border-white/[0.08] font-mono text-[10px] text-[#929991] flex items-center justify-between">
             <span>HEADERS: x-request-id, cache-control: no-cache</span>
             <span>Content-Type: application/json</span>
           </div>

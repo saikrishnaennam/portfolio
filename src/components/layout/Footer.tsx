@@ -14,19 +14,18 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-[#252B26] bg-[#080A09] relative overflow-hidden">
-      {/* Background subtle grid */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
+    <footer className="border-t border-white/[0.08] bg-[#080A09]/60 backdrop-blur-2xl relative overflow-hidden z-10">
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-[#252B26]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-white/[0.08]">
           {/* Brand & Statement */}
           <div className="md:col-span-5 space-y-4">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 font-mono text-base font-bold text-[#F4F5F1] group"
             >
-              <span className="flex items-center justify-center w-8 h-8 rounded-xs bg-[#171D18] border border-[#252B26] group-hover:border-[#C4FF4D] transition-colors">
+              <span className="flex items-center justify-center w-8 h-8 rounded-xl liquid-glass border border-white/10 group-hover:border-[#C4FF4D] transition-all shadow-inner">
                 <Cpu className="w-4 h-4 text-[#C4FF4D]" />
               </span>
               <span className="text-[#C4FF4D]">EN</span>
@@ -57,39 +56,39 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 font-mono text-xs text-[#929991]">
               <li>
-                <Link href="/" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> Home
+                <Link href="/" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> About Philosophy
+                <Link href="/about" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> About Philosophy
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> System Case Studies
+                <Link href="/work" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> System Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/expertise" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> Capabilities Matrix
+                <Link href="/expertise" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> Capabilities Matrix
                 </Link>
               </li>
               <li>
-                <Link href="/lab" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> Engineering Lab
+                <Link href="/lab" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> Engineering Lab
                   <span className="text-[9px] px-1 py-0.2 bg-[#C4FF4D]/15 text-[#C4FF4D] rounded-xs border border-[#C4FF4D]/30">SIM</span>
                 </Link>
               </li>
               <li>
-                <Link href="/experience" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> Experience Timeline
+                <Link href="/experience" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> Experience Timeline
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5">
-                  <span className="text-[#252B26] font-sans">›</span> Direct Contact
+                <Link href="/contact" className="hover:text-[#C4FF4D] transition-colors flex items-center gap-1.5 group">
+                  <span className="text-[#C4FF4D]/40 group-hover:text-[#C4FF4D] font-sans">›</span> Direct Contact
                 </Link>
               </li>
             </ul>
@@ -107,7 +106,7 @@ export function Footer() {
                 href={profileData.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-xs bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D]/50 hover:bg-[#171D18] transition-all"
+                className="group flex items-center justify-between p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D]/50 transition-all"
               >
                 <div className="flex items-center gap-3 text-[#F4F5F1]">
                   <GithubIcon className="w-4 h-4 text-[#C4FF4D]" />
@@ -120,7 +119,7 @@ export function Footer() {
                 href={profileData.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-3 rounded-xs bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D]/50 hover:bg-[#171D18] transition-all"
+                className="group flex items-center justify-between p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D]/50 transition-all"
               >
                 <div className="flex items-center gap-3 text-[#F4F5F1]">
                   <LinkedinIcon className="w-4 h-4 text-[#C4FF4D]" />
@@ -131,7 +130,7 @@ export function Footer() {
 
               <a
                 href={`mailto:${profileData.socials.email}`}
-                className="group flex items-center justify-between p-3 rounded-xs bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D]/50 hover:bg-[#171D18] transition-all"
+                className="group flex items-center justify-between p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D]/50 transition-all"
               >
                 <div className="flex items-center gap-3 text-[#F4F5F1]">
                   <Mail className="w-4 h-4 text-[#C4FF4D]" />
@@ -150,7 +149,7 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-[#C4FF4D]">STATUS: OPEN FOR NEW OPPORTUNITIES</span>
-            <span className="text-[#252B26]">•</span>
+            <span className="text-white/20">•</span>
             <span>NEXT.JS // TAILWIND // TYPESCRIPT</span>
           </div>
         </div>

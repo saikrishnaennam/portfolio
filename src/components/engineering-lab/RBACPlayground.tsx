@@ -51,7 +51,7 @@ export function RBACPlayground() {
 
   return (
     <Card variant="surface" showCornerTicks cornerLabel="LAB_03 // RBAC_MATRIX" className="p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#252B26]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] mb-1">
             <ShieldCheck className="w-4 h-4" />
@@ -68,10 +68,10 @@ export function RBACPlayground() {
             <button
               key={r}
               onClick={() => setSelectedRole(r)}
-              className={`px-3 py-1.5 rounded-xs font-mono text-xs uppercase tracking-wider transition-all ${
+              className={`px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${
                 selectedRole === r
-                  ? "bg-[#C4FF4D] text-[#080A09] font-bold shadow-[0_0_12px_rgba(196,255,77,0.3)]"
-                  : "bg-[#171D18] text-[#929991] hover:text-[#F4F5F1] border border-[#252B26]"
+                  ? "liquid-btn-primary font-bold shadow-[0_0_15px_rgba(196,255,77,0.4)]"
+                  : "liquid-glass text-[#929991] hover:text-[#F4F5F1] border border-white/10"
               }`}
             >
               {r.replace("_", " ")}
@@ -82,10 +82,10 @@ export function RBACPlayground() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Permission Matrix Table */}
-        <div className="lg:col-span-8 overflow-x-auto">
+        <div className="lg:col-span-8 overflow-x-auto p-4 rounded-xl liquid-glass border border-white/10">
           <table className="w-full text-left font-mono text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#252B26] text-[#929991]">
+              <tr className="border-b border-white/10 text-[#929991]">
                 <th className="py-2.5 px-3">MODULE</th>
                 <th className="py-2.5 px-3 text-center">CREATE</th>
                 <th className="py-2.5 px-3 text-center">READ</th>
@@ -93,9 +93,9 @@ export function RBACPlayground() {
                 <th className="py-2.5 px-3 text-center">DELETE</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#252B26]/60">
+            <tbody className="divide-y divide-white/[0.06]">
               {(Object.keys(MODULE_LABELS) as Module[]).map((mod) => (
-                <tr key={mod} className="hover:bg-[#171D18]/50 transition-colors">
+                <tr key={mod} className="hover:bg-white/[0.04] transition-colors">
                   <td className="py-3 px-3 text-[#F4F5F1] font-semibold">
                     {MODULE_LABELS[mod]}
                   </td>
@@ -104,10 +104,10 @@ export function RBACPlayground() {
                     return (
                       <td key={op} className="py-3 px-3 text-center">
                         <span
-                          className={`inline-flex items-center justify-center w-6 h-6 rounded-xs ${
+                          className={`inline-flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
                             permitted
-                              ? "bg-[#C4FF4D]/10 text-[#C4FF4D] border border-[#C4FF4D]/30"
-                              : "bg-[#171D18] text-[#929991]/40 border border-[#252B26]"
+                              ? "bg-[#C4FF4D]/20 text-[#C4FF4D] border border-[#C4FF4D]/50 shadow-[0_0_10px_rgba(196,255,77,0.3)] backdrop-blur-sm"
+                              : "bg-white/[0.03] text-[#929991]/30 border border-white/5"
                           }`}
                         >
                           {permitted ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
@@ -122,9 +122,9 @@ export function RBACPlayground() {
         </div>
 
         {/* Live Decision Tester */}
-        <div className="lg:col-span-4 p-5 rounded-xs bg-[#171D18] border border-[#252B26] flex flex-col justify-between">
+        <div className="lg:col-span-4 p-6 rounded-xl liquid-glass-elevated border border-white/10 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] uppercase font-bold mb-4 pb-2 border-b border-[#252B26]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] uppercase font-bold mb-4 pb-2 border-b border-white/10">
               <UserCheck className="w-4 h-4" />
               <span>TEST ACCESS DECISION</span>
             </div>
@@ -137,10 +137,10 @@ export function RBACPlayground() {
                 <select
                   value={testModule}
                   onChange={(e) => setTestModule(e.target.value as Module)}
-                  className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-2.5 py-1.5 font-mono text-xs text-[#F4F5F1] outline-none"
+                  className="w-full liquid-glass-inset rounded-xl px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
                 >
                   {(Object.keys(MODULE_LABELS) as Module[]).map((m) => (
-                    <option key={m} value={m}>
+                    <option key={m} value={m} className="bg-[#080A09] text-[#F4F5F1]">
                       {MODULE_LABELS[m]}
                     </option>
                   ))}
@@ -154,22 +154,22 @@ export function RBACPlayground() {
                 <select
                   value={testOp}
                   onChange={(e) => setTestOp(e.target.value as Operation)}
-                  className="w-full bg-[#101411] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-2.5 py-1.5 font-mono text-xs text-[#F4F5F1] outline-none"
+                  className="w-full liquid-glass-inset rounded-xl px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
                 >
-                  <option value="create">CREATE (POST)</option>
-                  <option value="read">READ (GET)</option>
-                  <option value="update">UPDATE (PATCH/PUT)</option>
-                  <option value="delete">DELETE (DELETE)</option>
+                  <option value="create" className="bg-[#080A09] text-[#F4F5F1]">CREATE (POST)</option>
+                  <option value="read" className="bg-[#080A09] text-[#F4F5F1]">READ (GET)</option>
+                  <option value="update" className="bg-[#080A09] text-[#F4F5F1]">UPDATE (PATCH/PUT)</option>
+                  <option value="delete" className="bg-[#080A09] text-[#F4F5F1]">DELETE (DELETE)</option>
                 </select>
               </div>
             </div>
           </div>
 
           <div
-            className={`mt-6 p-4 rounded-xs border text-center transition-all ${
+            className={`mt-6 p-4 rounded-xl border text-center transition-all backdrop-blur-md ${
               isAllowed
-                ? "bg-[#C4FF4D]/10 border-[#C4FF4D] text-[#C4FF4D]"
-                : "bg-red-500/10 border-red-500 text-red-400"
+                ? "bg-[#C4FF4D]/15 border-[#C4FF4D] text-[#C4FF4D] shadow-[0_0_20px_rgba(196,255,77,0.25)]"
+                : "bg-red-500/15 border-red-500 text-red-400 shadow-[0_0_20px_rgba(239,68,68,0.2)]"
             }`}
           >
             <div className="flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase mb-1">

@@ -73,16 +73,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </Link>
 
         {/* Case Study Header */}
-        <div className="mb-12 pb-8 border-b border-[#252B26]">
+        <div className="mb-12 pb-8 border-b border-white/[0.08]">
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="font-mono text-sm font-bold text-[#C4FF4D]">
               SYSTEM // {project.projectNumber}
             </span>
-            <span className="text-[#252B26]">•</span>
+            <span className="text-white/20">•</span>
             <span className="font-mono text-xs text-[#929991] uppercase tracking-wider">
               {project.category}
             </span>
-            <span className="text-[#252B26]">•</span>
+            <span className="text-white/20">•</span>
             <Badge variant="status" status={project.status}>
               {project.status}
             </Badge>
@@ -128,8 +128,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
                 return (
                   <React.Fragment key={idx}>
-                    <div className="flex-1 flex flex-col items-center text-center p-4 rounded-xs bg-[#171D18] border border-[#252B26] hover:border-[#C4FF4D]/50 transition-colors group">
-                      <span className="w-6 h-6 rounded-full bg-[#101411] border border-[#252B26] font-mono text-[11px] text-[#C4FF4D] flex items-center justify-center mb-2 group-hover:border-[#C4FF4D]">
+                    <div className="flex-1 flex flex-col items-center text-center p-4 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D]/50 transition-all group">
+                      <span className="w-7 h-7 rounded-full liquid-glass-pill border border-white/15 font-mono text-[11px] text-[#C4FF4D] flex items-center justify-center mb-2 group-hover:border-[#C4FF4D]">
                         0{idx + 1}
                       </span>
                       <h4 className="text-xs font-mono font-bold text-[#F4F5F1] mb-1">
@@ -212,7 +212,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
 
         {/* Footer Navigation to Next Case Study */}
-        <div className="pt-8 border-t border-[#252B26] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             href="/work"
             className="font-mono text-xs uppercase text-[#929991] hover:text-[#F4F5F1] transition-colors"

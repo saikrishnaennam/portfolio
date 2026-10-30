@@ -121,7 +121,7 @@ export function LeadSimulator() {
 
   return (
     <Card variant="surface" showCornerTicks cornerLabel="LAB_02 // LEAD_PIPELINE" className="p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#252B26]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] mb-1">
             <Globe className="w-4 h-4" />
@@ -135,7 +135,7 @@ export function LeadSimulator() {
         <button
           onClick={handleReset}
           disabled={isRunning}
-          className="p-1.5 rounded-xs bg-[#171D18] border border-[#252B26] hover:text-[#C4FF4D] text-[#929991] transition-colors"
+          className="p-1.5 rounded-lg liquid-glass border border-white/10 hover:border-[#C4FF4D] hover:text-[#C4FF4D] text-[#929991] transition-all disabled:opacity-50"
           title="Reset pipeline"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -143,8 +143,8 @@ export function LeadSimulator() {
       </div>
 
       {/* Visual Pipeline Flow */}
-      <div className="mb-8 p-4 rounded-xs bg-[#171D18] border border-[#252B26]">
-        <span className="font-mono text-[10px] uppercase text-[#929991] block mb-3">
+      <div className="mb-8 p-5 rounded-xl liquid-glass border border-white/10">
+        <span className="font-mono text-[10px] uppercase text-[#929991] block mb-3 font-semibold">
           // LIVE EXECUTION PIPELINE
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -160,14 +160,14 @@ export function LeadSimulator() {
             return (
               <div
                 key={key}
-                className={`p-3 rounded-xs border text-center transition-all ${
+                className={`p-3 rounded-xl border text-center transition-all liquid-glass backdrop-blur-md ${
                   status === "running"
-                    ? "bg-[#C4FF4D]/10 border-[#C4FF4D] text-[#C4FF4D] animate-pulse"
+                    ? "bg-[#C4FF4D]/15 border-[#C4FF4D] text-[#C4FF4D] shadow-[0_0_20px_rgba(196,255,77,0.3)] animate-pulse"
                     : status === "success"
-                    ? "bg-[#101411] border-[#C4FF4D]/50 text-[#C4FF4D]"
+                    ? "border-[#C4FF4D]/60 text-[#C4FF4D] shadow-[0_0_12px_rgba(196,255,77,0.15)]"
                     : status === "error"
-                    ? "bg-red-500/10 border-red-500 text-red-400"
-                    : "bg-[#101411] border-[#252B26] text-[#929991]"
+                    ? "bg-red-500/15 border-red-500 text-red-400"
+                    : "border-white/10 text-[#929991]"
                 }`}
               >
                 <div className="font-mono text-[10px] font-bold mb-1">{label}</div>
@@ -194,10 +194,10 @@ export function LeadSimulator() {
               value={selectedSite}
               onChange={(e) => setSelectedSite(e.target.value)}
               disabled={isRunning}
-              className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
+              className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none"
             >
               {SITES.map((site) => (
-                <option key={site.id} value={site.id} className="bg-[#101411]">
+                <option key={site.id} value={site.id} className="bg-[#080A09] text-[#F4F5F1]">
                   {site.name}
                 </option>
               ))}
@@ -212,7 +212,7 @@ export function LeadSimulator() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 disabled={isRunning}
-                className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
+                className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none"
               />
             </div>
             <div>
@@ -222,7 +222,7 @@ export function LeadSimulator() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isRunning}
-                className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
+                className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none"
               />
             </div>
           </div>
@@ -235,7 +235,7 @@ export function LeadSimulator() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 disabled={isRunning}
-                className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none"
+                className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none"
               />
             </div>
             <div className="flex items-center pt-6">
@@ -264,8 +264,8 @@ export function LeadSimulator() {
         </div>
 
         {/* Live Terminal Output */}
-        <div className="lg:col-span-6 bg-[#080A09] border border-[#252B26] rounded-xs p-4 flex flex-col justify-between h-[300px]">
-          <div className="flex items-center justify-between pb-2 border-b border-[#252B26] text-[11px] font-mono text-[#929991]">
+        <div className="lg:col-span-6 liquid-glass-elevated border border-white/10 rounded-xl p-5 flex flex-col justify-between h-[320px]">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08] text-[11px] font-mono text-[#929991]">
             <span className="text-[#C4FF4D]">SERVER_GATEWAY // LIVE LOGS</span>
             <span className="flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4FF4D] animate-ping" />
@@ -292,7 +292,7 @@ export function LeadSimulator() {
             ))}
           </div>
 
-          <div className="pt-2 border-t border-[#252B26] text-[10px] font-mono text-[#929991]">
+          <div className="pt-2 border-t border-white/[0.08] text-[10px] font-mono text-[#929991]">
             Simulation isolates client from production CRM.
           </div>
         </div>

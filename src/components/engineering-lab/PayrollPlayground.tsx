@@ -50,7 +50,7 @@ export function PayrollPlayground() {
 
   return (
     <Card variant="surface" showCornerTicks cornerLabel="LAB_01 // PAYROLL_ENGINE" className="p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-[#252B26]">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D] mb-1">
             <Calculator className="w-4 h-4" />
@@ -67,14 +67,14 @@ export function PayrollPlayground() {
             <button
               key={key}
               onClick={() => setValues(item.data)}
-              className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-xs bg-[#171D18] border border-[#252B26] hover:border-[#C4FF4D] text-[#929991] hover:text-[#F4F5F1] transition-colors"
+              className="text-[10px] font-mono uppercase px-3 py-1.5 rounded-lg liquid-glass border border-white/10 hover:border-[#C4FF4D] text-[#929991] hover:text-[#F4F5F1] transition-all"
             >
               {item.label}
             </button>
           ))}
           <button
             onClick={handleReset}
-            className="p-1.5 rounded-xs bg-[#171D18] border border-[#252B26] hover:text-[#C4FF4D] text-[#929991] transition-colors"
+            className="p-1.5 rounded-lg liquid-glass border border-white/10 hover:border-[#C4FF4D] hover:text-[#C4FF4D] text-[#929991] transition-all"
             title="Reset to defaults"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.basic || ""}
                   onChange={(e) => handleChange("basic", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
                 />
               </div>
               <div>
@@ -112,7 +112,7 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.hra || ""}
                   onChange={(e) => handleChange("hra", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
                 />
               </div>
               <div>
@@ -124,15 +124,15 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.specialAllowance || ""}
                   onChange={(e) => handleChange("specialAllowance", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-[#C4FF4D] rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
                 />
               </div>
             </div>
           </div>
 
           {/* Deductions Section */}
-          <div className="pt-4 border-t border-[#252B26]">
-            <span className="font-mono text-xs text-amber-400 uppercase tracking-wider block mb-3">
+          <div className="pt-4 border-t border-white/10">
+            <span className="font-mono text-xs text-amber-400 uppercase tracking-wider block mb-3 font-semibold">
               // DEDUCTIONS & TAXES
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -145,7 +145,7 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.pf || ""}
                   onChange={(e) => handleChange("pf", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-amber-400 rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all focus:border-amber-400"
                 />
               </div>
               <div>
@@ -157,7 +157,7 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.tax || ""}
                   onChange={(e) => handleChange("tax", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-amber-400 rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all focus:border-amber-400"
                 />
               </div>
               <div>
@@ -169,7 +169,7 @@ export function PayrollPlayground() {
                   min="0"
                   value={values.profTax || ""}
                   onChange={(e) => handleChange("profTax", e.target.value)}
-                  className="w-full bg-[#171D18] border border-[#252B26] focus:border-amber-400 rounded-xs px-3 py-2 font-mono text-xs text-[#F4F5F1] outline-none transition-colors"
+                  className="w-full liquid-glass-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#F4F5F1] outline-none transition-all focus:border-amber-400"
                 />
               </div>
             </div>
@@ -177,16 +177,16 @@ export function PayrollPlayground() {
         </div>
 
         {/* Calculated Breakdown Display */}
-        <div className="lg:col-span-5 p-5 rounded-xs bg-[#171D18] border border-[#252B26] flex flex-col justify-between">
+        <div className="lg:col-span-5 p-6 rounded-xl liquid-glass-elevated border border-white/10 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#252B26]">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
               <span className="font-mono text-xs font-bold text-[#F4F5F1] uppercase">
                 PAYROLL SLIP BREAKDOWN
               </span>
               <Badge variant="accent">LIVE ENGINE</Badge>
             </div>
 
-            <div className="space-y-2.5 font-mono text-xs">
+            <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between text-[#929991]">
                 <span>Basic Salary</span>
                 <span className="text-[#F4F5F1]">{formatINR(values.basic)}</span>
@@ -195,7 +195,7 @@ export function PayrollPlayground() {
                 <span>Total Allowances</span>
                 <span className="text-[#C4FF4D]">+{formatINR(totalAllowances)}</span>
               </div>
-              <div className="flex justify-between text-[#F4F5F1] font-bold pt-2 border-t border-[#252B26]">
+              <div className="flex justify-between text-[#F4F5F1] font-bold pt-2 border-t border-white/10">
                 <span>Gross Monthly Salary</span>
                 <span>{formatINR(grossSalary)}</span>
               </div>
@@ -206,7 +206,7 @@ export function PayrollPlayground() {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#252B26] bg-[#101411] p-4 rounded-xs">
+          <div className="mt-6 pt-4 border-t border-white/10 liquid-glass p-4 rounded-xl">
             <span className="font-mono text-[10px] text-[#929991] uppercase tracking-wider block mb-1">
               NET DISBURSED SALARY
             </span>
@@ -218,7 +218,7 @@ export function PayrollPlayground() {
         </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-[#252B26] flex items-center gap-2 text-[11px] font-mono text-[#929991]">
+      <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-2 text-[11px] font-mono text-[#929991]">
         <Info className="w-3.5 h-3.5 text-[#C4FF4D] shrink-0" />
         <span>
           Note: This is an illustrative mathematical simulation demonstrating backend calculation logic, not an employer proprietary engine.

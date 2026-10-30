@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
+import { LiquidBackground } from "@/components/ui/LiquidBackground";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -58,11 +59,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#080A09] text-[#F4F5F1] font-sans antialiased selection:bg-[#C4FF4D] selection:text-[#080A09]">
+      <body className="min-h-full flex flex-col bg-[#080A09] text-[#F4F5F1] font-sans antialiased selection:bg-[#C4FF4D] selection:text-[#080A09] relative">
+        <LiquidBackground />
         <Navigation />
-        <main className="flex-1 pt-20">{children}</main>
+        <main className="flex-1 pt-20 relative z-10">{children}</main>
         <Footer />
       </body>
     </html>

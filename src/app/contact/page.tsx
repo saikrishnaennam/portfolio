@@ -29,7 +29,7 @@ export default function ContactPage() {
           {/* Contact Form Column */}
           <div className="lg:col-span-7">
             <Card variant="surface" showCornerTicks cornerLabel="SECURE_TRANSMISSION">
-              <div className="mb-6 pb-4 border-b border-[#252B26]">
+              <div className="mb-6 pb-4 border-b border-white/[0.08]">
                 <h3 className="font-mono text-sm font-bold text-[#F4F5F1] uppercase flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#C4FF4D]" />
                   <span>TRANSMIT INQUIRY</span>
@@ -53,7 +53,7 @@ export default function ContactPage() {
               <div className="space-y-4 font-mono text-xs">
                 <a
                   href={`mailto:${profileData.socials.email}`}
-                  className="flex items-start gap-3 p-3 rounded-xs bg-[#171D18] border border-[#252B26] hover:border-[#C4FF4D] transition-colors group"
+                  className="flex items-start gap-3 p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D] transition-all group"
                 >
                   <Mail className="w-4 h-4 text-[#C4FF4D] mt-0.5" />
                   <div>
@@ -67,7 +67,7 @@ export default function ContactPage() {
                 {profileData.socials.phone && (
                   <a
                     href={`tel:${profileData.socials.phone}`}
-                    className="flex items-start gap-3 p-3 rounded-xs bg-[#171D18] border border-[#252B26] hover:border-[#C4FF4D] transition-colors group"
+                    className="flex items-start gap-3 p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D] transition-all group"
                   >
                     <Phone className="w-4 h-4 text-[#C4FF4D] mt-0.5" />
                     <div>
@@ -79,7 +79,7 @@ export default function ContactPage() {
                   </a>
                 )}
 
-                <div className="flex items-start gap-3 p-3 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="flex items-start gap-3 p-3.5 rounded-xl liquid-glass border border-white/10">
                   <MapPin className="w-4 h-4 text-[#C4FF4D] mt-0.5" />
                   <div>
                     <span className="text-[10px] text-[#929991] block uppercase">Current Base</span>
@@ -87,7 +87,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xs bg-[#171D18] border border-[#252B26]">
+                <div className="flex items-start gap-3 p-3.5 rounded-xl liquid-glass border border-white/10">
                   <Clock className="w-4 h-4 text-[#C4FF4D] mt-0.5" />
                   <div>
                     <span className="text-[10px] text-[#929991] block uppercase">Current Availability</span>
@@ -107,7 +107,7 @@ export default function ContactPage() {
                   href={profileData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xs bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D] transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D] transition-all group"
                 >
                   <div className="flex items-center gap-2 font-mono text-xs text-[#F4F5F1]">
                     <GithubIcon className="w-4 h-4 text-[#C4FF4D]" />
@@ -120,7 +120,7 @@ export default function ContactPage() {
                   href={profileData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xs bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D] transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D] transition-all group"
                 >
                   <div className="flex items-center gap-2 font-mono text-xs text-[#F4F5F1]">
                     <LinkedinIcon className="w-4 h-4 text-[#C4FF4D]" />

@@ -26,29 +26,29 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "inline-flex items-center justify-center font-mono font-medium transition-all duration-200 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
+    "inline-flex items-center justify-center font-mono font-medium transition-all duration-300 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] relative overflow-hidden";
 
   const variantStyles = {
     primary:
-      "bg-[#C4FF4D] text-[#080A09] hover:bg-[#b0f531] shadow-[0_0_20px_-4px_rgba(196,255,77,0.4)] hover:shadow-[0_0_25px_0px_rgba(196,255,77,0.6)] border border-[#C4FF4D] font-bold",
+      "liquid-btn-primary rounded-xl font-bold tracking-wider",
     secondary:
-      "bg-[#171D18] text-[#F4F5F1] hover:bg-[#202721] border border-[#252B26] hover:border-[#38423a]",
+      "liquid-btn-secondary rounded-xl font-medium tracking-wider hover:border-[#C4FF4D]/40",
     outline:
-      "bg-transparent text-[#C4FF4D] border border-[#C4FF4D]/60 hover:border-[#C4FF4D] hover:bg-[#C4FF4D]/10 hover:shadow-[0_0_15px_-3px_rgba(196,255,77,0.25)]",
+      "bg-white/[0.04] text-[#C4FF4D] border border-[#C4FF4D]/40 hover:border-[#C4FF4D] hover:bg-[#C4FF4D]/15 backdrop-blur-md rounded-xl hover:shadow-[0_0_20px_-2px_rgba(196,255,77,0.35)]",
     ghost:
-      "bg-transparent text-[#929991] hover:text-[#F4F5F1] hover:bg-[#171D18] border border-transparent",
+      "bg-transparent text-[#929991] hover:text-[#F4F5F1] hover:bg-white/[0.06] rounded-xl border border-transparent backdrop-blur-sm",
   };
 
   const sizeStyles = {
-    sm: "text-xs px-3.5 py-1.5 gap-1.5 rounded-sm tracking-wider uppercase",
-    md: "text-sm px-5 py-2.5 gap-2 rounded-sm tracking-wider uppercase",
-    lg: "text-base px-7 py-3.5 gap-2.5 rounded-sm tracking-wide uppercase",
+    sm: "text-xs px-4 py-2 gap-1.5 uppercase",
+    md: "text-sm px-6 py-3 gap-2 uppercase",
+    lg: "text-base px-8 py-3.5 gap-2.5 uppercase font-bold",
   };
 
   const content = (
     <>
       {icon && iconPosition === "left" && <span className="transition-transform group-hover:-translate-x-0.5">{icon}</span>}
-      <span>{children}</span>
+      <span className="relative z-10">{children}</span>
       {icon && iconPosition === "right" && <span className="transition-transform group-hover:translate-x-0.5">{icon}</span>}
     </>
   );

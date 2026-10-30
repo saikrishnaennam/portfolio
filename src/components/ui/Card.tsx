@@ -17,34 +17,36 @@ export function Card({
   ...props
 }: CardProps) {
   const variantStyles = {
-    surface: "bg-[#101411] border border-[#252B26]",
-    elevated: "bg-[#171D18] border border-[#252B26] shadow-lg",
-    interactive:
-      "bg-[#101411] border border-[#252B26] hover:border-[#C4FF4D]/50 hover:shadow-[0_0_20px_-5px_rgba(196,255,77,0.15)] transition-all duration-300",
+    surface: "liquid-glass rounded-xl",
+    elevated: "liquid-glass-elevated rounded-xl",
+    interactive: "liquid-glass-interactive rounded-xl cursor-pointer group",
   };
 
   return (
     <div
       className={cn(
-        "relative rounded-sm p-6 overflow-hidden",
+        "relative p-6 sm:p-8 overflow-hidden transition-all duration-300",
         variantStyles[variant],
         className
       )}
       {...props}
     >
-      {/* Optional technical corner ticks */}
+      {/* Specular Liquid Glass Top Sheen Reflection */}
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+
+      {/* Subtle Corner Accents */}
       {showCornerTicks && (
         <>
-          <span className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-[#C4FF4D]/40 pointer-events-none" />
+          <span className="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#C4FF4D]/40 pointer-events-none" />
+          <span className="absolute top-2 right-2 w-2 h-2 border-t border-r border-[#C4FF4D]/40 pointer-events-none" />
+          <span className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#C4FF4D]/40 pointer-events-none" />
+          <span className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#C4FF4D]/40 pointer-events-none" />
         </>
       )}
 
-      {/* Optional corner coordinate label */}
+      {/* Corner coordinate label */}
       {cornerLabel && (
-        <span className="absolute top-2 right-3 font-mono text-[9px] uppercase tracking-widest text-[#929991]/50 pointer-events-none">
+        <span className="absolute top-2.5 right-3.5 font-mono text-[9px] uppercase tracking-widest text-[#929991]/60 pointer-events-none">
           {cornerLabel}
         </span>
       )}

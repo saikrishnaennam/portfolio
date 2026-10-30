@@ -87,9 +87,9 @@ export function HeroArchitectureVisual() {
       aria-label="Interactive backend architecture network visualization"
     >
       {/* Outer ambient radar circles */}
-      <div className="absolute inset-0 rounded-full border border-[#252B26]/60 animate-[spin_60s_linear_infinite]" />
-      <div className="absolute inset-12 rounded-full border border-dashed border-[#252B26]/40 animate-[spin_40s_linear_infinite_reverse]" />
-      <div className="absolute inset-28 rounded-full border border-[#252B26]/30" />
+      <div className="absolute inset-0 rounded-full border border-white/[0.08] animate-[spin_60s_linear_infinite]" />
+      <div className="absolute inset-12 rounded-full border border-dashed border-white/[0.06] animate-[spin_40s_linear_infinite_reverse]" />
+      <div className="absolute inset-28 rounded-full border border-white/[0.04]" />
 
       {/* SVG Circuit Lines connecting Central Core to Nodes */}
       <svg
@@ -99,8 +99,8 @@ export function HeroArchitectureVisual() {
       >
         <defs>
           <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C4FF4D" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#252B26" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#C4FF4D" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="rgba(255, 255, 255, 0.05)" stopOpacity="0.2" />
           </linearGradient>
         </defs>
 
@@ -132,7 +132,7 @@ export function HeroArchitectureVisual() {
         style={{
           transform: `translate(${mouseOffset.x * 0.5}px, ${mouseOffset.y * 0.5}px)`,
         }}
-        className="relative z-20 w-24 h-24 rounded-full bg-[#101411] border-2 border-[#C4FF4D] flex flex-col items-center justify-center shadow-[0_0_35px_rgba(196,255,77,0.3)] transition-transform duration-200"
+        className="relative z-20 w-24 h-24 rounded-full liquid-glass-elevated border-2 border-[#C4FF4D]/80 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(196,255,77,0.35),inset_0_1px_3px_rgba(255,255,255,0.4)] transition-transform duration-200"
       >
         <span className="w-2.5 h-2.5 rounded-full bg-[#C4FF4D] mb-1 animate-ping" />
         <span className="font-mono text-[10px] font-bold text-[#F4F5F1] tracking-wider text-center">
@@ -157,13 +157,13 @@ export function HeroArchitectureVisual() {
             className="absolute z-20 cursor-pointer group"
           >
             <div
-              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xs bg-[#101411] border transition-all duration-200 ${
+              className={`flex items-center gap-2.5 px-3 py-1.5 rounded-full liquid-glass border transition-all duration-200 ${
                 isHovered
-                  ? "border-[#C4FF4D] shadow-[0_0_20px_rgba(196,255,77,0.4)] scale-110"
-                  : "border-[#252B26] hover:border-[#C4FF4D]/60"
+                  ? "border-[#C4FF4D] shadow-[0_0_25px_rgba(196,255,77,0.45)] scale-110"
+                  : "border-white/10 hover:border-[#C4FF4D]/60"
               }`}
             >
-              <div className="w-5 h-5 rounded-xs bg-[#171D18] flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center">
                 {node.icon}
               </div>
               <div className="hidden sm:block text-left">
@@ -178,12 +178,12 @@ export function HeroArchitectureVisual() {
 
             {/* Hover Tooltip Popup */}
             {isHovered && (
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 rounded-xs bg-[#171D18] border border-[#C4FF4D] shadow-xl z-30 pointer-events-none text-left animate-in fade-in zoom-in-95 duration-150">
-                <div className="flex items-center justify-between text-[9px] font-mono text-[#C4FF4D] mb-1">
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-3 rounded-xl liquid-glass-elevated border border-[#C4FF4D]/60 shadow-2xl z-30 pointer-events-none text-left animate-in fade-in zoom-in-95 duration-150">
+                <div className="flex items-center justify-between text-[10px] font-mono text-[#C4FF4D] mb-1 font-bold">
                   <span>{node.name}</span>
                   <span>{node.status}</span>
                 </div>
-                <p className="text-[10px] text-[#929991] font-mono leading-tight">
+                <p className="text-[11px] text-[#F4F5F1] font-mono leading-tight">
                   {node.role}
                 </p>
               </div>

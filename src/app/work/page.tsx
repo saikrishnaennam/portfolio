@@ -64,7 +64,7 @@ export default function WorkPage() {
                 </p>
 
                 {/* Core Responsibilities Highlights */}
-                <div className="space-y-2 mb-6 pt-4 border-t border-[#252B26]">
+                <div className="space-y-2 mb-6 pt-4 border-t border-white/[0.08]">
                   <span className="text-[10px] font-mono text-[#929991] uppercase tracking-wider block">
                     Key Architectural Modules:
                   </span>
@@ -79,7 +79,7 @@ export default function WorkPage() {
 
               <div>
                 {/* Tech Badges */}
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#252B26] mb-6">
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08] mb-6">
                   {project.technologies.map((tech) => (
                     <Badge key={tech} variant="tech">
                       {tech}

@@ -34,14 +34,14 @@ export default function HomePage() {
       {/* ========================================================
           SECTION 02 — SIGNATURE HERO EXPERIENCE
       ======================================================== */}
-      <section className="relative pt-6 sm:pt-12 pb-16 lg:pb-24 overflow-hidden border-b border-[#252B26]/60">
+      <section className="relative pt-6 sm:pt-12 pb-16 lg:pb-24 overflow-hidden border-b border-white/[0.08]">
         {/* Background Engineering Grids */}
         <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
         <div className="absolute -top-40 right-0 w-[500px] h-[500px] bg-[#C4FF4D]/5 rounded-full blur-3xl pointer-events-none" />
 
         <Container>
           {/* Top Technical Coordinate Stamp */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 font-mono text-xs text-[#929991] pb-4 border-b border-[#252B26]/50">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 font-mono text-xs text-[#929991] pb-4 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#C4FF4D] animate-pulse" />
               <span className="text-[#F4F5F1] font-bold">
@@ -100,7 +100,7 @@ export default function HomePage() {
               </div>
 
               {/* Technical Labels Bar */}
-              <div className="pt-6 border-t border-[#252B26]/60 flex flex-wrap gap-2">
+              <div className="pt-6 border-t border-white/[0.08] flex flex-wrap gap-2">
                 {profileData.technicalLabels.map((lbl) => (
                   <Badge key={lbl} variant="tech">
                     {lbl}
@@ -116,7 +116,7 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Scroll Indicator */}
-          <div className="mt-16 pt-8 flex items-center justify-between text-xs font-mono text-[#929991] border-t border-[#252B26]/30">
+          <div className="mt-16 pt-8 flex items-center justify-between text-xs font-mono text-[#929991] border-t border-white/[0.08]">
             <span className="flex items-center gap-2">
               <span className="w-4 h-[1px] bg-[#C4FF4D]" />
               <span>SCROLL TO EXPLORE ARCHITECTURE</span>
@@ -214,7 +214,7 @@ export default function HomePage() {
                     {project.overview}
                   </p>
 
-                  <div className="space-y-2 mb-6 pt-4 border-t border-[#252B26]">
+                  <div className="space-y-2 mb-6 pt-4 border-t border-white/[0.08]">
                     {project.keyResponsibilities.slice(0, 3).map((resp, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs text-[#F4F5F1]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#C4FF4D] shrink-0 mt-0.5" />
@@ -225,7 +225,7 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#252B26] mb-6">
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08] mb-6">
                     {project.technologies.map((t) => (
                       <Badge key={t} variant="tech">
                         {t}
@@ -324,7 +324,7 @@ export default function HomePage() {
                 <p className="text-xs text-[#929991] mb-4 leading-relaxed">
                   {skill.description}
                 </p>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#252B26]">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.08]">
                   {skill.technologies.map((t) => (
                     <Badge key={t} variant="tech">
                       {t}
@@ -342,8 +342,10 @@ export default function HomePage() {
       ======================================================== */}
       <section className="relative">
         <Container>
-          <div className="p-8 sm:p-12 lg:p-16 rounded-sm bg-[#101411] border border-[#252B26] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#C4FF4D]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="liquid-glass-elevated rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+            {/* Ambient liquid highlight glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#C4FF4D]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
 
             <div className="relative z-10 max-w-3xl space-y-4">
               <span className="font-mono text-xs text-[#C4FF4D] tracking-widest uppercase block font-semibold">
@@ -359,16 +361,16 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 pb-6">
-                <div className="p-3 rounded-xs bg-[#171D18] border border-[#252B26] text-center font-mono text-xs text-[#F4F5F1]">
+                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
                   01. Payroll Engine
                 </div>
-                <div className="p-3 rounded-xs bg-[#171D18] border border-[#252B26] text-center font-mono text-xs text-[#F4F5F1]">
+                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
                   02. Lead Simulator
                 </div>
-                <div className="p-3 rounded-xs bg-[#171D18] border border-[#252B26] text-center font-mono text-xs text-[#F4F5F1]">
+                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
                   03. RBAC Playground
                 </div>
-                <div className="p-3 rounded-xs bg-[#171D18] border border-[#252B26] text-center font-mono text-xs text-[#F4F5F1]">
+                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
                   04. Mock REST API
                 </div>
               </div>
@@ -436,7 +438,7 @@ export default function HomePage() {
                     {exp.description}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[#252B26] text-xs font-mono text-[#C4FF4D]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono text-[#C4FF4D]">
                   {exp.achievements[0]}
                 </div>
               </Card>
@@ -448,7 +450,7 @@ export default function HomePage() {
       {/* ========================================================
           SECTION 09 — PHILOSOPHY
       ======================================================== */}
-      <section className="relative border-y border-[#252B26]/60 py-20 bg-[#101411]/50">
+      <section className="relative border-y border-white/[0.08] py-20 liquid-glass my-6">
         <Container size="narrow">
           <div className="text-center space-y-6">
             <span className="font-mono text-xs text-[#C4FF4D] uppercase tracking-widest block font-bold">
