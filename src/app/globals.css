@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #080A09;
+  --color-surface: #101411;
+  --color-surface-elevated: #171D18;
+  --color-accent: #C4FF4D;
+  --color-accent-secondary: #A4E86B;
+  --color-accent-muted: rgba(196, 255, 77, 0.12);
+  --color-accent-glow: rgba(196, 255, 77, 0.3);
+  --color-text-main: #F4F5F1;
+  --color-text-muted: #929991;
+  --color-border-subtle: #252B26;
+  --color-border-hover: #3d473f;
+
+  --font-display: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  --bg-primary: #080A09;
+  --surface-primary: #101411;
+  --surface-elevated: #171D18;
+  --accent-primary: #C4FF4D;
+  --accent-secondary: #A4E86B;
+  --accent-muted: rgba(196, 255, 77, 0.12);
+  --text-main: #F4F5F1;
+  --text-muted: #929991;
+  --border-subtle: #252B26;
+}
+
+* {
+  border-color: var(--border-subtle);
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #080A09;
+  color: #F4F5F1;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #080A09;
+  color: #F4F5F1;
+  min-height: 100vh;
+  overflow-x: hidden;
+  selection-background-color: #C4FF4D;
+  selection-color: #080A09;
+}
+
+::selection {
+  background: #C4FF4D;
+  color: #080A09;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080A09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252B26;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4FF4D;
+}
+
+/* Engineering Lab Grid Background Pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 43, 38, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 43, 38, 0.4) 1px, transparent 1px);
+}
+
+.bg-grid-dots {
+  background-image: radial-gradient(rgba(196, 255, 77, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glow-lime {
+  box-shadow: 0 0 25px -5px rgba(196, 255, 77, 0.25);
+}
+
+.glow-lime-sm {
+  box-shadow: 0 0 12px -2px rgba(196, 255, 77, 0.35);
+}
+
+.border-glow-hover:hover {
+  border-color: #C4FF4D;
+  box-shadow: 0 0 15px -3px rgba(196, 255, 77, 0.2);
+}
+
+/* Technical pulse animation */
+@keyframes signalPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-signal-pulse {
+  animation: signalPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
