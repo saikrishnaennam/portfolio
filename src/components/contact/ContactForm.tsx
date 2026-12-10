@@ -50,6 +50,23 @@ export function ContactForm() {
         body: JSON.stringify(formData),
       });
 
+      if (res.status === 404 || res.status === 405) {
+        const mailtoSubject = encodeURIComponent(`[Portfolio] ${formData.subject}`);
+        const mailtoBody = encodeURIComponent(
+          `Name: ${formData.fullName}\nEmail: ${formData.email}\n\n${formData.message}`
+        );
+        window.location.href = `mailto:saikrishnaennam@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+        setStatus("success");
+        setFormData({
+          fullName: "",
+          email: "",
+          subject: "",
+          message: "",
+          consent: false,
+        });
+        return;
+      }
+
       const json = await res.json();
 
       if (!res.ok || !json.success) {
