@@ -17,9 +17,9 @@ export function Card({
   ...props
 }: CardProps) {
   const variantStyles = {
-    surface: "liquid-glass rounded-xl",
-    elevated: "liquid-glass-elevated rounded-xl",
-    interactive: "liquid-glass-interactive rounded-xl cursor-pointer group",
+    surface: "astra-glass rounded-2xl",
+    elevated: "astra-glass-elevated rounded-2xl",
+    interactive: "astra-glass-interactive rounded-2xl cursor-pointer group",
   };
 
   return (
@@ -31,22 +31,19 @@ export function Card({
       )}
       {...props}
     >
-      {/* Specular Liquid Glass Top Sheen Reflection */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#8B5CF6]/40 to-transparent pointer-events-none" />
 
-      {/* Subtle Corner Accents */}
       {showCornerTicks && (
         <>
-          <span className="absolute top-2 left-2 w-2 h-2 border-t border-l border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute top-2 right-2 w-2 h-2 border-t border-r border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-[#C4FF4D]/40 pointer-events-none" />
-          <span className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-[#C4FF4D]/40 pointer-events-none" />
+          <span className="absolute top-2.5 left-2.5 w-2 h-2 border-t border-l border-[#22D3EE]/50 pointer-events-none" />
+          <span className="absolute top-2.5 right-2.5 w-2 h-2 border-t border-r border-[#22D3EE]/50 pointer-events-none" />
+          <span className="absolute bottom-2.5 left-2.5 w-2 h-2 border-b border-l border-[#8B5CF6]/50 pointer-events-none" />
+          <span className="absolute bottom-2.5 right-2.5 w-2 h-2 border-b border-r border-[#8B5CF6]/50 pointer-events-none" />
         </>
       )}
 
-      {/* Corner coordinate label */}
       {cornerLabel && (
-        <span className="absolute top-2.5 right-3.5 font-mono text-[9px] uppercase tracking-widest text-[#929991]/60 pointer-events-none">
+        <span className="absolute top-3 right-4 font-mono text-[10px] uppercase tracking-widest text-[#94A3B8]/70 pointer-events-none">
           {cornerLabel}
         </span>
       )}

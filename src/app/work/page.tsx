@@ -37,7 +37,7 @@ export default function WorkPage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono text-xs font-bold text-[#C4FF4D]">
+                  <span className="font-mono text-xs font-bold text-[#22D3EE]">
                     [{project.projectNumber}]
                   </span>
                   <Badge variant="status" status={project.status}>
@@ -45,32 +45,32 @@ export default function WorkPage() {
                   </Badge>
                 </div>
 
-                <div className="font-mono text-[11px] text-[#929991] uppercase tracking-wider mb-2">
+                <div className="font-mono text-[11px] text-[#94A3B8] uppercase tracking-wider mb-2">
                   {project.category}
                 </div>
 
-                <h3 className="text-xl font-display font-bold text-[#F4F5F1] mb-2 group-hover:text-[#C4FF4D] transition-colors">
+                <h3 className="text-xl font-display font-bold text-[#F8FAFC] mb-2 group-hover:text-[#22D3EE] transition-colors">
                   <Link href={`/work/${project.slug}`} className="hover:underline">
                     {project.title}
                   </Link>
                 </h3>
 
-                <p className="text-xs font-mono text-[#C4FF4D] mb-3 leading-snug">
+                <p className="text-xs font-mono text-[#22D3EE] mb-3 leading-snug">
                   {project.headline}
                 </p>
 
-                <p className="text-xs text-[#929991] leading-relaxed mb-6 line-clamp-3">
+                <p className="text-xs text-[#94A3B8] leading-relaxed mb-6 line-clamp-3">
                   {project.overview}
                 </p>
 
                 {/* Core Responsibilities Highlights */}
                 <div className="space-y-2 mb-6 pt-4 border-t border-white/[0.08]">
-                  <span className="text-[10px] font-mono text-[#929991] uppercase tracking-wider block">
+                  <span className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-wider block">
                     Key Architectural Modules:
                   </span>
                   {project.keyResponsibilities.slice(0, 3).map((resp, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-[#F4F5F1]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C4FF4D] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2 text-xs text-[#F8FAFC]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0 mt-0.5" />
                       <span className="line-clamp-1">{resp}</span>
                     </div>
                   ))}

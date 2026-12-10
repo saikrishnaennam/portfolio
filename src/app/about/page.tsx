@@ -31,14 +31,14 @@ export default function AboutPage() {
           {/* Main Story Column */}
           <div className="lg:col-span-8 space-y-8">
             <Card variant="surface" showCornerTicks cornerLabel="PHILOSOPHY_01">
-              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#C4FF4D]">
+              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#22D3EE]">
                 <Code2 className="w-4 h-4" />
                 <span>ENGINEERING PERSPECTIVE</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F4F5F1] mb-4">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F8FAFC] mb-4">
                 Systems Over Syntax. Logic Over Trends.
               </h3>
-              <div className="space-y-4 text-sm sm:text-base text-[#929991] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
                 <p>
                   As a backend developer, I believe the true strength of software lies beneath the surface.
                   A sleek user interface is only as reliable as the APIs feeding it and the database
@@ -50,43 +50,43 @@ export default function AboutPage() {
                   with zero discrepancies, unifying multi-site lead ingestion pipelines with strict bot mitigations,
                   and building high-concurrency educational platforms.
                 </p>
-                <p className="border-l-2 border-[#C4FF4D] pl-4 text-[#F4F5F1] font-mono text-sm py-2 italic liquid-glass-inset rounded-r-lg">
+                <p className="border-l-2 border-[#22D3EE] pl-4 text-[#F8FAFC] font-mono text-sm py-2 italic liquid-glass-inset rounded-r-lg">
                   &ldquo;{profileData.philosophy}&rdquo;
                 </p>
               </div>
             </Card>
 
             <Card variant="surface" showCornerTicks cornerLabel="APPROACH_02">
-              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#C4FF4D]">
+              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#22D3EE]">
                 <Compass className="w-4 h-4" />
                 <span>HOW I APPROACH ENGINEERING PROBLEMS</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
-                  <span className="font-mono text-xs text-[#C4FF4D] block mb-1">01 // DOMAIN MODELING</span>
-                  <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Relational Integrity First</h4>
-                  <p className="text-xs text-[#929991] leading-relaxed">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#22D3EE]/40 transition-all">
+                  <span className="font-mono text-xs text-[#22D3EE] block mb-1">01 // DOMAIN MODELING</span>
+                  <h4 className="text-sm font-bold text-[#F8FAFC] mb-2">Relational Integrity First</h4>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
                     Prioritizing normalized schemas, strict foreign key constraints, and deterministic transactional boundaries in MySQL before writing API routes.
                   </p>
                 </div>
-                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
-                  <span className="font-mono text-xs text-[#C4FF4D] block mb-1">02 // DEFENSIVE CONTRACTS</span>
-                  <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Strict Input Validation</h4>
-                  <p className="text-xs text-[#929991] leading-relaxed">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#22D3EE]/40 transition-all">
+                  <span className="font-mono text-xs text-[#22D3EE] block mb-1">02 // DEFENSIVE CONTRACTS</span>
+                  <h4 className="text-sm font-bold text-[#F8FAFC] mb-2">Strict Input Validation</h4>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
                     Treating every client request as potentially untrusted with thorough schema validation, bot verification, and centralized error sanitization.
                   </p>
                 </div>
-                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
-                  <span className="font-mono text-xs text-[#C4FF4D] block mb-1">03 // ISOLATED LOGIC</span>
-                  <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">Pure Calculation Engines</h4>
-                  <p className="text-xs text-[#929991] leading-relaxed">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#22D3EE]/40 transition-all">
+                  <span className="font-mono text-xs text-[#22D3EE] block mb-1">03 // ISOLATED LOGIC</span>
+                  <h4 className="text-sm font-bold text-[#F8FAFC] mb-2">Pure Calculation Engines</h4>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
                     Decoupling business computation rules (like salary engines or placement grading) from HTTP controllers for testability and portability.
                   </p>
                 </div>
-                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#C4FF4D]/40 transition-all">
-                  <span className="font-mono text-xs text-[#C4FF4D] block mb-1">04 // AUDITABLE STATE</span>
-                  <h4 className="text-sm font-bold text-[#F4F5F1] mb-2">State Machines & Audit Logs</h4>
-                  <p className="text-xs text-[#929991] leading-relaxed">
+                <div className="liquid-glass rounded-xl p-5 border border-white/10 hover:border-[#22D3EE]/40 transition-all">
+                  <span className="font-mono text-xs text-[#22D3EE] block mb-1">04 // AUDITABLE STATE</span>
+                  <h4 className="text-sm font-bold text-[#F8FAFC] mb-2">State Machines & Audit Logs</h4>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">
                     Explicit state transitions for enterprise assets and payroll batches with permanent timestamped audit logs for total accountability.
                   </p>
                 </div>
@@ -98,24 +98,24 @@ export default function AboutPage() {
           <div className="lg:col-span-4 space-y-8">
             {/* Education Card */}
             <Card variant="surface" showCornerTicks cornerLabel="ACADEMIC_REC">
-              <div className="flex items-center gap-2 mb-3 font-mono text-xs text-[#C4FF4D]">
+              <div className="flex items-center gap-2 mb-3 font-mono text-xs text-[#22D3EE]">
                 <GraduationCap className="w-4 h-4" />
                 <span>EDUCATION</span>
               </div>
-              <h4 className="text-base font-bold text-[#F4F5F1]">
+              <h4 className="text-base font-bold text-[#F8FAFC]">
                 {profileData.education.degree}
               </h4>
-              <p className="text-xs text-[#C4FF4D] font-mono mt-1">
+              <p className="text-xs text-[#22D3EE] font-mono mt-1">
                 {profileData.education.institution}
               </p>
               <div className="flex items-center gap-3 my-3">
                 <Badge variant="accent">{profileData.education.score}</Badge>
-                <span className="font-mono text-xs text-[#929991]">{profileData.education.period}</span>
+                <span className="font-mono text-xs text-[#94A3B8]">{profileData.education.period}</span>
               </div>
-              <ul className="space-y-2 mt-4 text-xs text-[#929991]">
+              <ul className="space-y-2 mt-4 text-xs text-[#94A3B8]">
                 {profileData.education.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#C4FF4D] mt-0.5">•</span>
+                    <span className="text-[#22D3EE] mt-0.5">•</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -124,11 +124,11 @@ export default function AboutPage() {
 
             {/* Personal Interests */}
             <Card variant="surface" cornerLabel="HUMAN_LAYER">
-              <div className="flex items-center gap-2 mb-3 font-mono text-xs text-[#C4FF4D]">
+              <div className="flex items-center gap-2 mb-3 font-mono text-xs text-[#22D3EE]">
                 <Heart className="w-4 h-4" />
                 <span>INTERESTS & PURSUITS</span>
               </div>
-              <p className="text-xs text-[#929991] mb-4">
+              <p className="text-xs text-[#94A3B8] mb-4">
                 When not designing database schemas or testing API endpoints:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -142,8 +142,8 @@ export default function AboutPage() {
 
             {/* Quick CTAs */}
             <div className="liquid-glass-elevated rounded-2xl p-6 border border-white/10 space-y-4">
-              <span className="font-mono text-xs text-[#C4FF4D] block uppercase">Next Steps</span>
-              <h4 className="text-base font-bold text-[#F4F5F1]">
+              <span className="font-mono text-xs text-[#22D3EE] block uppercase">Next Steps</span>
+              <h4 className="text-base font-bold text-[#F8FAFC]">
                 Inspect production architecture case studies
               </h4>
               <Button href="/work" variant="primary" size="sm" icon={<ArrowRight className="w-3.5 h-3.5" />}>

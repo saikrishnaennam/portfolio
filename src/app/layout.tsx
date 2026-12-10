@@ -3,7 +3,9 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
-import { LiquidBackground } from "@/components/ui/LiquidBackground";
+import { GalaxyCanvas } from "@/components/ui/GalaxyCanvas";
+import { ScrollProgressBeam } from "@/components/ui/ScrollProgressBeam";
+import { CosmicCommandPalette } from "@/components/ui/CosmicCommandPalette";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -24,24 +26,26 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ennam Saikrishna | Backend Developer & Node.js Engineer",
+  title: "Ennam Sai Krishna | Backend-Focused Full-Stack Developer",
   description:
-    "Official portfolio and engineering architecture showcase of Ennam Saikrishna. Specializing in Node.js, Express, MySQL, multi-tenant SaaS backends, and high-reliability data systems.",
+    "Cosmic engineering portfolio of Ennam Sai Krishna — Node.js, TypeScript, Express.js, MySQL, Sequelize & Redis. Multi-tenant SaaS payroll, GST/TDS accounting, and high-reliability APIs.",
   keywords: [
-    "Ennam Saikrishna",
+    "Ennam Sai Krishna",
     "Backend Developer",
     "Node.js Engineer",
+    "TypeScript",
     "Express.js",
     "MySQL",
+    "Redis",
     "Sequelize",
     "SaaS Architecture",
     "Hyderabad Software Engineer",
   ],
-  authors: [{ name: "Ennam Saikrishna" }],
-  creator: "Ennam Saikrishna",
+  authors: [{ name: "Ennam Sai Krishna" }],
+  creator: "Ennam Sai Krishna",
   openGraph: {
-    title: "Ennam Saikrishna | Backend Developer & Node.js Engineer",
-    description: "ENGINEERING THE SYSTEMS BEHIND WHAT'S NEXT. Interactive engineering portfolio and architecture showcase.",
+    title: "Ennam Sai Krishna | Backend-Focused Full-Stack Developer",
+    description: "ARCHITECTING GALAXIES OF RELIABLE CODE. Interactive cosmic engineering portfolio & live backend lab.",
     type: "website",
     locale: "en_US",
   },
@@ -62,8 +66,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#080A09] text-[#F4F5F1] font-sans antialiased selection:bg-[#C4FF4D] selection:text-[#080A09] relative">
-        <LiquidBackground />
+      <body className="min-h-full flex flex-col bg-[#030308] text-[#F8FAFC] font-sans antialiased selection:bg-[#8B5CF6] selection:text-white relative">
+        <ScrollProgressBeam />
+        <GalaxyCanvas />
+        <CosmicCommandPalette />
         <Navigation />
         <main className="flex-1 pt-20 relative z-10">{children}</main>
         <Footer />

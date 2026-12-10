@@ -74,7 +74,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {status === "success" && (
-        <div className="p-4 rounded-xl liquid-glass border border-[#C4FF4D]/60 bg-[#C4FF4D]/10 text-[#C4FF4D] flex items-start gap-3">
+        <div className="p-4 rounded-xl liquid-glass border border-[#22D3EE]/60 bg-[#22D3EE]/10 text-[#22D3EE] flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="font-mono text-xs">
             <span className="font-bold block mb-0.5">TRANSMISSION CONFIRMED</span>
@@ -95,7 +95,7 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block font-mono text-xs text-[#929991] mb-1.5 uppercase tracking-wider">
+          <label className="block font-mono text-xs text-[#94A3B8] mb-1.5 uppercase tracking-wider">
             Full Name *
           </label>
           <input
@@ -105,12 +105,12 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
             placeholder="e.g. John Doe"
             disabled={status === "submitting"}
-            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
+            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F8FAFC] outline-none transition-all"
           />
         </div>
 
         <div>
-          <label className="block font-mono text-xs text-[#929991] mb-1.5 uppercase tracking-wider">
+          <label className="block font-mono text-xs text-[#94A3B8] mb-1.5 uppercase tracking-wider">
             Email Address *
           </label>
           <input
@@ -120,13 +120,13 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="e.g. john@company.com"
             disabled={status === "submitting"}
-            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
+            className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F8FAFC] outline-none transition-all"
           />
         </div>
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#929991] mb-1.5 uppercase tracking-wider">
+        <label className="block font-mono text-xs text-[#94A3B8] mb-1.5 uppercase tracking-wider">
           Subject *
         </label>
         <input
@@ -136,12 +136,12 @@ export function ContactForm() {
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
           placeholder="e.g. Backend Engineering Role / Architectural Inquiry"
           disabled={status === "submitting"}
-          className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F4F5F1] outline-none transition-all"
+          className="w-full liquid-glass-inset rounded-xl px-4 py-3 font-mono text-xs text-[#F8FAFC] outline-none transition-all"
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#929991] mb-1.5 uppercase tracking-wider">
+        <label className="block font-mono text-xs text-[#94A3B8] mb-1.5 uppercase tracking-wider">
           Detailed Message *
         </label>
         <textarea
@@ -151,7 +151,7 @@ export function ContactForm() {
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Describe your engineering requirements, project scope, or opportunity..."
           disabled={status === "submitting"}
-          className="w-full liquid-glass-inset rounded-xl p-4 font-mono text-xs text-[#F4F5F1] outline-none transition-all resize-none leading-relaxed"
+          className="w-full liquid-glass-inset rounded-xl p-4 font-mono text-xs text-[#F8FAFC] outline-none transition-all resize-none leading-relaxed"
         />
       </div>
 
@@ -162,9 +162,9 @@ export function ContactForm() {
           checked={formData.consent}
           onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
           disabled={status === "submitting"}
-          className="rounded-xs accent-[#C4FF4D]"
+          className="rounded-xs accent-[#22D3EE]"
         />
-        <label htmlFor="consent" className="font-mono text-xs text-[#929991] cursor-pointer select-none">
+        <label htmlFor="consent" className="font-mono text-xs text-[#94A3B8] cursor-pointer select-none">
           I consent to having this form submit my details for professional correspondence.
         </label>
       </div>

@@ -27,19 +27,19 @@ export function SectionHeading({
       {tag && (
         <div
           className={cn(
-            "flex items-center gap-2 mb-3 font-mono text-xs tracking-widest uppercase text-[#C4FF4D]",
+            "inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 font-mono text-[11px] tracking-widest uppercase text-[#C4B5FD]",
             align === "center" && "justify-center"
           )}
         >
-          <span className="w-2 h-0.5 bg-[#C4FF4D]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
           <span>{tag}</span>
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-[#F4F5F1] uppercase">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-[#F8FAFC] uppercase">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-[#929991] leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[#94A3B8] leading-relaxed">
           {description}
         </p>
       )}

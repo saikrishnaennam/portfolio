@@ -1,506 +1,437 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Sparkles, Command, GraduationCap, FileDown, Award } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HeroArchitectureVisual } from "@/components/hero/HeroArchitectureVisual";
-import { TypingText } from "@/components/animations/TypingText";
-import { profileData } from "@/data/profile";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { projectsData } from "@/data/projects";
-import { skillsData } from "@/data/skills";
 import { experienceData } from "@/data/experience";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Server,
-  Database,
-  ShieldCheck,
-  Workflow,
-  Cpu,
-  Layers,
-  CheckCircle2,
-  Calendar,
-  FileDown,
-  Terminal,
-} from "lucide-react";
+import { profileData } from "@/data/profile";
+
+const TECH_STACK = [
+  "Node.js",
+  "TypeScript",
+  "Express.js",
+  "MySQL",
+  "Sequelize",
+  "Redis",
+  "Next.js",
+  "MongoDB",
+  "Ajv",
+  "reCAPTCHA",
+  "RBAC",
+  "Claude AI",
+];
+
+const FEATURED_SUMMARIES: Record<string, string> = {
+  "payroll-system": "Multi-tenant payroll engine with approval state machines & immutable audit trails.",
+  "accounting-tool": "GST & TDS compliance foundation governing vendor, customer, and ledger integrity.",
+  "lead-platform": "Unified reCAPTCHA-hardened gateway consolidating 5–8 websites into Lemai CRM.",
+  "erp-platform": "Self-Learning media streaming, TUC Cards, Live Sessions & Placement engine.",
+};
 
 export default function HomePage() {
   const featuredProjects = projectsData.slice(0, 4);
 
+  const openCommandDeck = () => {
+    window.dispatchEvent(new CustomEvent("open-cosmic-command"));
+  };
+
   return (
-    <div className="flex flex-col gap-24 sm:gap-32 pb-24 overflow-hidden">
+    <div className="flex flex-col gap-28 sm:gap-36 pb-28 overflow-hidden">
       {/* ========================================================
-          SECTION 02 — SIGNATURE HERO EXPERIENCE
+          ACT I — MINIMAL FUTURISTIC ASTRA HERO
       ======================================================== */}
-      <section className="relative pt-6 sm:pt-12 pb-16 lg:pb-24 overflow-hidden border-b border-white/[0.08]">
-        {/* Background Engineering Grids */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
-        <div className="absolute -top-40 right-0 w-[500px] h-[500px] bg-[#C4FF4D]/5 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative min-h-[84vh] flex items-center justify-center pt-10 pb-12">
+        {/* Subtle Central Singularity Aura */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-[160px] opacity-30 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(139,92,246,0.65) 0%, rgba(34,211,238,0.25) 50%, transparent 75%)",
+          }}
+        />
 
         <Container>
-          {/* Top Technical Coordinate Stamp */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 font-mono text-xs text-[#929991] pb-4 border-b border-white/[0.08]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#C4FF4D] animate-pulse" />
-              <span className="text-[#F4F5F1] font-bold">
-                ENNAM SAIKRISHNA / BACKEND ENGINEER / INDIA
-              </span>
-            </div>
-            <div className="hidden sm:flex items-center gap-3 text-[11px] text-[#929991]">
-              <TypingText
-                words={[
-                  "NODE.JS // SYSTEM ARCHITECTURE",
-                  "API ENGINEERING // MYSQL",
-                  "MULTI-TENANT SAAS WORKFLOWS",
-                ]}
-                typingSpeed={70}
-                deletingSpeed={40}
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-              <div className="space-y-2">
-                <span className="font-mono text-xs text-[#C4FF4D] tracking-widest uppercase block font-semibold">
-                  // PRODUCTION ARCHITECTURES
-                </span>
-                <h1 className="text-4xl sm:text-6xl xl:text-7xl font-display font-bold text-[#F4F5F1] tracking-tight leading-[1.05] uppercase">
-                  {profileData.heroHeadline.line1}
-                  <br />
-                  <span className="text-[#C4FF4D]">{profileData.heroHeadline.line2}</span>
-                </h1>
-              </div>
-
-              <p className="text-base sm:text-lg text-[#929991] max-w-xl leading-relaxed">
-                {profileData.heroContent}
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button
-                  href="/work"
-                  variant="primary"
-                  size="lg"
-                  icon={<ArrowRight className="w-4 h-4" />}
-                >
-                  EXPLORE MY WORK
-                </Button>
-                <Button
-                  href="/contact"
-                  variant="outline"
-                  size="lg"
-                  icon={<ArrowUpRight className="w-4 h-4" />}
-                >
-                  LET&apos;S CONNECT
-                </Button>
-              </div>
-
-              {/* Technical Labels Bar */}
-              <div className="pt-6 border-t border-white/[0.08] flex flex-wrap gap-2">
-                {profileData.technicalLabels.map((lbl) => (
-                  <Badge key={lbl} variant="tech">
-                    {lbl}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Column: Signature Abstract Architecture Visual */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <HeroArchitectureVisual />
-            </div>
-          </div>
-
-          {/* Bottom Scroll Indicator */}
-          <div className="mt-16 pt-8 flex items-center justify-between text-xs font-mono text-[#929991] border-t border-white/[0.08]">
-            <span className="flex items-center gap-2">
-              <span className="w-4 h-[1px] bg-[#C4FF4D]" />
-              <span>SCROLL TO EXPLORE ARCHITECTURE</span>
-            </span>
-            <span className="text-[11px] text-[#929991]/70">REV 2.0 // OCT 2026</span>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 03 — ENGINEERING SNAPSHOT
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {profileData.stats.map((stat, idx) => (
-              <Card
-                key={idx}
-                variant="surface"
-                showCornerTicks
-                cornerLabel={`STAT_0${idx + 1}`}
-                className="p-5 sm:p-6"
-              >
-                <div className="text-3xl sm:text-4xl font-display font-bold text-[#C4FF4D] mb-1">
-                  {stat.value}
-                </div>
-                <div className="text-xs sm:text-sm font-bold text-[#F4F5F1] mb-2 font-mono uppercase">
-                  {stat.label}
-                </div>
-                <p className="text-[11px] text-[#929991] leading-relaxed">
-                  {stat.detail}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 04 — FEATURED WORK (4 HIGHLIGHTED PROJECTS)
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <SectionHeading
-              tag="// 02. PRODUCTION CASE STUDIES"
-              title="FEATURED WORK."
-              description="Real-world backend architectures built to solve mission-critical operational challenges."
-              className="mb-0"
-            />
-            <Button
-              href="/work"
-              variant="outline"
-              size="sm"
-              icon={<ArrowRight className="w-3.5 h-3.5" />}
-            >
-              View All 6 Case Studies
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredProjects.map((project) => (
-              <Card
-                key={project.id}
-                variant="interactive"
-                showCornerTicks
-                cornerLabel={`SYS_${project.projectNumber}`}
-                className="flex flex-col justify-between p-6 sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-sm font-bold text-[#C4FF4D]">
-                      [{project.projectNumber}]
-                    </span>
-                    <Badge variant="status" status={project.status}>
-                      {project.status}
-                    </Badge>
-                  </div>
-
-                  <span className="font-mono text-xs text-[#929991] uppercase tracking-wider block mb-1">
-                    {project.category}
-                  </span>
-
-                  <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F4F5F1] mb-2">
-                    <Link href={`/work/${project.slug}`} className="hover:text-[#C4FF4D] transition-colors">
-                      {project.title}
-                    </Link>
-                  </h3>
-
-                  <p className="font-mono text-xs text-[#C4FF4D] mb-3">
-                    {project.headline}
-                  </p>
-
-                  <p className="text-sm text-[#929991] leading-relaxed mb-6">
-                    {project.overview}
-                  </p>
-
-                  <div className="space-y-2 mb-6 pt-4 border-t border-white/[0.08]">
-                    {project.keyResponsibilities.slice(0, 3).map((resp, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-[#F4F5F1]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C4FF4D] shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{resp}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08] mb-6">
-                    {project.technologies.map((t) => (
-                      <Badge key={t} variant="tech">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <Button
-                    href={`/work/${project.slug}`}
-                    variant="secondary"
-                    size="sm"
-                    className="w-full justify-between"
-                    icon={<ArrowRight className="w-3.5 h-3.5" />}
-                  >
-                    Inspect System Architecture
-                  </Button>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 05 — ENGINEERING CAPABILITIES (4 CARDS)
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <SectionHeading
-            tag="// 03. CORE DISCIPLINES"
-            title="ENGINEERING CAPABILITIES."
-            description="Four specialized pillars forming my technical approach to reliable systems."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-            <Card variant="surface" showCornerTicks cornerLabel="CAP_01" className="p-6">
-              <Server className="w-8 h-8 text-[#C4FF4D] mb-4" />
-              <h3 className="text-base font-bold text-[#F4F5F1] mb-2 font-display">
-                Backend Engineering
-              </h3>
-              <p className="text-xs text-[#929991] leading-relaxed">
-                Modular Express.js & Node.js architectures, clean MVC structures, custom middleware validation, and high-concurrency API pipelines.
-              </p>
-            </Card>
-
-            <Card variant="surface" showCornerTicks cornerLabel="CAP_02" className="p-6">
-              <Database className="w-8 h-8 text-[#C4FF4D] mb-4" />
-              <h3 className="text-base font-bold text-[#F4F5F1] mb-2 font-display">
-                Database Engineering
-              </h3>
-              <p className="text-xs text-[#929991] leading-relaxed">
-                Relational schema normalization, Sequelize ORM abstractions, row-level transactional locking, and indexing for sub-100ms response times.
-              </p>
-            </Card>
-
-            <Card variant="surface" showCornerTicks cornerLabel="CAP_03" className="p-6">
-              <Workflow className="w-8 h-8 text-[#C4FF4D] mb-4" />
-              <h3 className="text-base font-bold text-[#F4F5F1] mb-2 font-display">
-                Business Workflows
-              </h3>
-              <p className="text-xs text-[#929991] leading-relaxed">
-                Deterministic calculation engines, state-machine transitions, multi-tenant company isolation, and immutable audit logs.
-              </p>
-            </Card>
-
-            <Card variant="surface" showCornerTicks cornerLabel="CAP_04" className="p-6">
-              <ShieldCheck className="w-8 h-8 text-[#C4FF4D] mb-4" />
-              <h3 className="text-base font-bold text-[#F4F5F1] mb-2 font-display">
-                System Integration
-              </h3>
-              <p className="text-xs text-[#929991] leading-relaxed">
-                Centralized multi-site gateways, server-side bot mitigation via reCAPTCHA, resilient CRM webhooks, and asynchronous job dispatch.
-              </p>
-            </Card>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 06 — TECHNOLOGY CONSTELLATION
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <SectionHeading
-            tag="// 04. PRODUCTION TECH STACK"
-            title="TECHNOLOGY CONSTELLATION."
-            description="Curated tools and technologies with verified commercial application."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {skillsData.slice(0, 5).map((skill) => (
-              <Card key={skill.id} variant="surface" className="p-6">
-                <span className="font-mono text-xs text-[#C4FF4D] uppercase font-bold block mb-2">
-                  {skill.title}
-                </span>
-                <p className="text-xs text-[#929991] mb-4 leading-relaxed">
-                  {skill.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.08]">
-                  {skill.technologies.map((t) => (
-                    <Badge key={t} variant="tech">
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 07 — ENGINEERING LAB TEASER
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <div className="liquid-glass-elevated rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
-            {/* Ambient liquid highlight glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#C4FF4D]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-
-            <div className="relative z-10 max-w-3xl space-y-4">
-              <span className="font-mono text-xs text-[#C4FF4D] tracking-widest uppercase block font-semibold">
-                // TECHNICAL INTERACTIVE DEMOS
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#F4F5F1] uppercase">
-                DON&apos;T JUST READ ABOUT IT.
-                <br />
-                <span className="text-[#C4FF4D]">INTERACT WITH IT.</span>
-              </h2>
-              <p className="text-base text-[#929991] leading-relaxed pt-2">
-                Experience simulated backend architectures in the Engineering Lab. Test live mathematical salary calculations, run multi-site lead routing with simulated bot checks, experiment with RBAC matrices, and explore mock REST APIs.
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 pb-6">
-                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
-                  01. Payroll Engine
-                </div>
-                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
-                  02. Lead Simulator
-                </div>
-                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
-                  03. RBAC Playground
-                </div>
-                <div className="liquid-glass rounded-xl p-3.5 text-center font-mono text-xs text-[#F4F5F1] shadow-inner border border-white/10 hover:border-[#C4FF4D]/40 transition-colors">
-                  04. Mock REST API
-                </div>
-              </div>
-
-              <div>
-                <Button
-                  href="/lab"
-                  variant="primary"
-                  size="lg"
-                  icon={<ArrowRight className="w-4 h-4" />}
-                >
-                  ENTER THE ENGINEERING LAB →
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 08 — PROFESSIONAL JOURNEY PREVIEW
-      ======================================================== */}
-      <section className="relative">
-        <Container>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <SectionHeading
-              tag="// 05. CAREER PROGRESSION"
-              title="PROFESSIONAL JOURNEY."
-              description="Continuous growth delivering production backend modules at Infoz IT Solutions Pvt. Ltd."
-              className="mb-0"
-            />
-            <Button
-              href="/experience"
-              variant="outline"
-              size="sm"
-              icon={<ArrowRight className="w-3.5 h-3.5" />}
-            >
-              Full Experience Timeline
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {experienceData.map((exp, idx) => (
-              <Card
-                key={exp.id}
-                variant="surface"
-                showCornerTicks
-                cornerLabel={`STAGE_0${idx + 1}`}
-                className="p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs text-[#C4FF4D] font-bold">
-                      {exp.period}
-                    </span>
-                    {exp.isCurrent && <Badge variant="accent">Current</Badge>}
-                  </div>
-                  <h3 className="text-base font-bold text-[#F4F5F1] mb-1">
-                    {exp.role}
-                  </h3>
-                  <p className="font-mono text-xs text-[#929991] mb-4">
-                    {exp.company}
-                  </p>
-                  <p className="text-xs text-[#929991] leading-relaxed mb-4 line-clamp-3">
-                    {exp.description}
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono text-[#C4FF4D]">
-                  {exp.achievements[0]}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 09 — PHILOSOPHY
-      ======================================================== */}
-      <section className="relative border-y border-white/[0.08] py-20 liquid-glass my-6">
-        <Container size="narrow">
-          <div className="text-center space-y-6">
-            <span className="font-mono text-xs text-[#C4FF4D] uppercase tracking-widest block font-bold">
-              // CORE ENGINEERING CREED
-            </span>
-            <blockquote className="text-2xl sm:text-4xl font-display font-bold text-[#F4F5F1] leading-tight uppercase tracking-tight">
-              &ldquo;{profileData.philosophy}&rdquo;
-            </blockquote>
-            <p className="font-mono text-xs text-[#929991]">
-              ENNAM SAIKRISHNA // HYDERABAD, INDIA
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================
-          SECTION 10 — CONTACT CTA
-      ======================================================== */}
-      <section className="relative">
-        <Container size="narrow">
-          <Card
-            variant="elevated"
-            showCornerTicks
-            cornerLabel="DISPATCH_CHANNEL"
-            className="p-8 sm:p-12 text-center"
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-4xl mx-auto text-center flex flex-col items-center"
           >
-            <span className="font-mono text-xs text-[#C4FF4D] uppercase tracking-widest block mb-2 font-bold">
-              // LET&apos;S TALK ARCHITECTURE
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#F4F5F1] uppercase mb-4">
-              HAVE A CHALLENGING PROBLEM TO SOLVE?
-            </h2>
-            <p className="text-sm text-[#929991] max-w-lg mx-auto leading-relaxed mb-8">
-              Available for high-impact backend engineering roles, scalable systems development, or technical consultation.
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl mb-8">
+              <span className="w-2 h-2 rounded-full bg-[#22D3EE] shadow-[0_0_10px_#22D3EE] animate-pulse" />
+              <span className="font-mono text-[11px] tracking-widest uppercase text-[#F8FAFC]/90">
+                Immediate Joiner · Hyderabad, IN
+              </span>
+            </div>
+
+            {/* Monumental Display Headline */}
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[0.98] text-[#F8FAFC]">
+              Ennam Sai Krishna
+              <span className="block mt-2 astra-gradient-text">Backend Architect.</span>
+            </h1>
+
+            {/* Ultra-Clean 1-Line Subtitle */}
+            <p className="mt-7 text-base sm:text-xl text-[#94A3B8] max-w-2xl font-light tracking-wide">
+              Designing multi-tenant SaaS engines, GST/TDS financial cores, and high-throughput APIs.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Button href="/contact" variant="primary" size="lg" icon={<ArrowRight className="w-4 h-4" />}>
-                START A CONVERSATION
+
+            {/* Clean Action Pill Row */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <Button
+                href="/work"
+                variant="primary"
+                size="lg"
+                icon={<ArrowRight className="w-4 h-4" />}
+              >
+                Explore Work
               </Button>
               <Button
-                href="/files/saikrishna-resume.pdf"
-                variant="secondary"
+                href="/contact"
+                variant="outline"
                 size="lg"
-                icon={<FileDown className="w-4 h-4" />}
-                isExternal
+                icon={<ArrowUpRight className="w-4 h-4" />}
               >
-                DOWNLOAD RESUME
+                Get in Touch
               </Button>
+              <button
+                type="button"
+                onClick={openCommandDeck}
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-xs font-mono text-[#94A3B8] hover:text-white transition-all cursor-pointer"
+              >
+                <Command className="w-3.5 h-3.5 text-[#22D3EE]" />
+                <span>⌘K</span>
+              </button>
             </div>
-          </Card>
+
+            {/* Minimal Floating Glass Telemetry Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-16 w-full max-w-2xl rounded-2xl astra-glass border border-white/10 px-6 py-5 grid grid-cols-3 divide-x divide-white/10"
+            >
+              <div className="px-2">
+                <div className="text-2xl sm:text-3xl font-display font-bold text-[#F8FAFC]">1+ Yr</div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#94A3B8] mt-1">
+                  Production
+                </div>
+              </div>
+              <div className="px-2">
+                <div className="text-2xl sm:text-3xl font-display font-bold text-[#22D3EE]">5+</div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#94A3B8] mt-1">
+                  Live Systems
+                </div>
+              </div>
+              <div className="px-2">
+                <div className="text-2xl sm:text-3xl font-display font-bold text-[#C4B5FD]">8.96</div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#94A3B8] mt-1">
+                  B.Tech CGPA
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* ========================================================
+          ACT II — KINETIC TECH CONSTELLATION
+      ======================================================== */}
+      <section className="relative">
+        <Container>
+          <div className="overflow-hidden rounded-full astra-glass py-3.5 border border-white/[0.08] relative">
+            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#030308] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#030308] to-transparent z-10 pointer-events-none" />
+            <div className="animate-marquee items-center gap-10">
+              {[...TECH_STACK, ...TECH_STACK].map((tech, i) => (
+                <div key={`${tech}-${i}`} className="flex items-center gap-10 shrink-0">
+                  <span className="font-mono text-xs tracking-widest uppercase text-[#94A3B8] hover:text-[#22D3EE] transition-colors">
+                    {tech}
+                  </span>
+                  <span className="w-1 h-1 rounded-full bg-[#8B5CF6]/70" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ========================================================
+          ACT III — SELECTED SYSTEMS (MINIMAL FUTURISTIC BENTO)
+      ======================================================== */}
+      <section className="relative">
+        <Container>
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#22D3EE]">
+                Selected Work
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight mt-2">
+                Systems Built for Scale.
+              </h2>
+            </div>
+            <Link
+              href="/work"
+              className="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-white transition-colors"
+            >
+              <span>All {projectsData.length} Systems</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#22D3EE]" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {featuredProjects.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: idx * 0.07 }}
+              >
+                <Link href={`/work/${project.slug}`} className="block h-full group">
+                  <SpotlightCard
+                    enableTilt
+                    className="p-7 sm:p-8 h-full flex flex-col justify-between"
+                    spotlightColor={
+                      idx % 2 === 0 ? "rgba(139, 92, 246, 0.22)" : "rgba(34, 211, 238, 0.2)"
+                    }
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] mb-5">
+                        <span className="text-[#22D3EE]">{project.projectNumber}</span>
+                        <span>{project.category}</span>
+                      </div>
+
+                      <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F8FAFC] group-hover:text-[#22D3EE] transition-colors">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm text-[#94A3B8] leading-relaxed">
+                        {FEATURED_SUMMARIES[project.slug] || project.headline}
+                      </p>
+                    </div>
+
+                    <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-4">
+                      <div className="flex flex-wrap gap-2">
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/[0.04] border border-white/[0.08] text-[#94A3B8]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#22D3EE] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                    </div>
+                  </SpotlightCard>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-8 sm:hidden">
+            <Button href="/work" variant="outline" size="md" className="w-full" icon={<ArrowRight className="w-4 h-4" />}>
+              View All Systems
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* ========================================================
+          ACT IV — MINIMAL EXPERIENCE STRIP
+      ======================================================== */}
+      <section className="relative">
+        <Container>
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#C4B5FD]">
+                Trajectory
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight mt-2">
+                Experience.
+              </h2>
+            </div>
+            <Link
+              href="/experience"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-white transition-colors"
+            >
+              <span>Full Timeline</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#22D3EE]" />
+            </Link>
+          </div>
+
+          <div className="space-y-4">
+            {experienceData.map((exp, idx) => (
+              <motion.div
+                key={exp.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+              >
+                <Link href="/experience" className="block group">
+                  <SpotlightCard className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-3">
+                        <h3 className="text-lg sm:text-xl font-display font-bold text-[#F8FAFC] group-hover:text-[#22D3EE] transition-colors">
+                          {exp.role}
+                        </h3>
+                      </div>
+                      <p className="text-sm text-[#94A3B8]">{exp.company}</p>
+                    </div>
+
+                    <div className="flex items-center gap-4 shrink-0">
+                      <span className="font-mono text-xs text-[#22D3EE]">{exp.period}</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-white transition-colors" />
+                    </div>
+                  </SpotlightCard>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ========================================================
+          ACT V — EDUCATION
+      ======================================================== */}
+      <section className="relative">
+        <Container>
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#22D3EE]">
+                Academic Foundation
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight mt-2">
+                Education.
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-white transition-colors"
+            >
+              <span>Full Background</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#22D3EE]" />
+            </Link>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.45 }}
+          >
+            <SpotlightCard className="p-7 sm:p-10 border border-white/10">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-7 border-b border-white/[0.08]">
+                <div className="flex items-start gap-4">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6366F1]/25 to-[#22D3EE]/20 border border-[#8B5CF6]/40 shrink-0">
+                    <GraduationCap className="w-6 h-6 text-[#22D3EE]" />
+                  </div>
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-widest text-[#C4B5FD]">
+                      {profileData.education.period} · Chennai, Tamil Nadu
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F8FAFC] mt-1">
+                      {profileData.education.degree}
+                    </h3>
+                    <p className="text-sm text-[#94A3B8] mt-1">
+                      {profileData.education.institution}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 self-start lg:self-center shrink-0">
+                  <div className="px-5 py-3 rounded-2xl bg-white/[0.04] border border-[#22D3EE]/30 text-left lg:text-right">
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-[#94A3B8]">
+                      Academic Score
+                    </div>
+                    <div className="text-2xl font-display font-bold text-[#22D3EE] mt-0.5">
+                      8.96 <span className="text-xs font-mono text-[#94A3B8] font-normal">CGPA (84.6%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    label: "Core Systems",
+                    value: "DBMS, OS, Computer Networks & OOP Architecture",
+                  },
+                  {
+                    label: "ML Capstone",
+                    value: "Student Performance Prediction (Python & Scikit-Learn)",
+                  },
+                  {
+                    label: "Leadership",
+                    value: "Hackathon Organizer & Tech Summit Participant",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-start gap-3"
+                  >
+                    <Award className="w-4 h-4 text-[#C4B5FD] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-[#22D3EE]">
+                        {item.label}
+                      </div>
+                      <div className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
+                        {item.value}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </SpotlightCard>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* ========================================================
+          ACT VI — COSMIC HORIZON CTA
+      ======================================================== */}
+      <section className="relative">
+        <Container>
+          <SpotlightCard
+            className="p-10 sm:p-16 text-center border border-[#8B5CF6]/30"
+            spotlightColor="rgba(139, 92, 246, 0.25)"
+          >
+            <div className="max-w-xl mx-auto space-y-6">
+              <Sparkles className="w-6 h-6 text-[#22D3EE] mx-auto" />
+              <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight">
+                Let&apos;s build <span className="astra-gradient-text">what&apos;s next.</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#94A3B8]">
+                Immediate joiner · Open to Backend &amp; Full-Stack roles across India.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+                <Button
+                  href="/contact"
+                  variant="primary"
+                  size="lg"
+                  icon={<ArrowRight className="w-4 h-4" />}
+                >
+                  Start a Conversation
+                </Button>
+                <Button
+                  href="https://drive.google.com/uc?export=download&id=1lEdjncQeJmO6_DplmFad3Ciow24-r04P"
+                  isExternal
+                  variant="outline"
+                  size="lg"
+                  icon={<FileDown className="w-4 h-4" />}
+                >
+                  Download Resume
+                </Button>
+              </div>
+            </div>
+          </SpotlightCard>
         </Container>
       </section>
     </div>

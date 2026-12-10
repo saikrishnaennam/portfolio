@@ -66,7 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {/* Back Link */}
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#929991] hover:text-[#C4FF4D] transition-colors mb-8 select-none"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-[#22D3EE] transition-colors mb-8 select-none"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to All Case Studies</span>
@@ -75,11 +75,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {/* Case Study Header */}
         <div className="mb-12 pb-8 border-b border-white/[0.08]">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="font-mono text-sm font-bold text-[#C4FF4D]">
+            <span className="font-mono text-sm font-bold text-[#22D3EE]">
               SYSTEM // {project.projectNumber}
             </span>
             <span className="text-white/20">•</span>
-            <span className="font-mono text-xs text-[#929991] uppercase tracking-wider">
+            <span className="font-mono text-xs text-[#94A3B8] uppercase tracking-wider">
               {project.category}
             </span>
             <span className="text-white/20">•</span>
@@ -88,15 +88,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </Badge>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-display font-bold text-[#F4F5F1] tracking-tight uppercase max-w-4xl">
+          <h1 className="text-3xl sm:text-5xl font-display font-bold text-[#F8FAFC] tracking-tight uppercase max-w-4xl">
             {project.title}
           </h1>
 
-          <p className="mt-4 font-mono text-sm sm:text-base text-[#C4FF4D] uppercase tracking-wide max-w-3xl">
+          <p className="mt-4 font-mono text-sm sm:text-base text-[#22D3EE] uppercase tracking-wide max-w-3xl">
             {project.headline}
           </p>
 
-          <p className="mt-6 text-base sm:text-lg text-[#929991] max-w-3xl leading-relaxed">
+          <p className="mt-6 text-base sm:text-lg text-[#94A3B8] max-w-3xl leading-relaxed">
             {project.overview}
           </p>
 
@@ -112,11 +112,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {/* System Architecture Flow Diagram */}
         <div className="mb-16">
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2 font-mono text-xs text-[#C4FF4D]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#22D3EE]">
               <Workflow className="w-4 h-4" />
               <span>SYSTEM ARCHITECTURE & DATA FLOW PIPELINE</span>
             </div>
-            <span className="font-mono text-[10px] text-[#929991] uppercase">
+            <span className="font-mono text-[10px] text-[#94A3B8] uppercase">
               {project.architectureFlow.steps.length} Sequential Stages
             </span>
           </div>
@@ -128,23 +128,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
                 return (
                   <React.Fragment key={idx}>
-                    <div className="flex-1 flex flex-col items-center text-center p-4 rounded-xl liquid-glass border border-white/10 hover:border-[#C4FF4D]/50 transition-all group">
-                      <span className="w-7 h-7 rounded-full liquid-glass-pill border border-white/15 font-mono text-[11px] text-[#C4FF4D] flex items-center justify-center mb-2 group-hover:border-[#C4FF4D]">
+                    <div className="flex-1 flex flex-col items-center text-center p-4 rounded-xl liquid-glass border border-white/10 hover:border-[#22D3EE]/50 transition-all group">
+                      <span className="w-7 h-7 rounded-full liquid-glass-pill border border-white/15 font-mono text-[11px] text-[#22D3EE] flex items-center justify-center mb-2 group-hover:border-[#22D3EE]">
                         0{idx + 1}
                       </span>
-                      <h4 className="text-xs font-mono font-bold text-[#F4F5F1] mb-1">
+                      <h4 className="text-xs font-mono font-bold text-[#F8FAFC] mb-1">
                         {step.name}
                       </h4>
                       {step.description && (
-                        <p className="text-[10px] text-[#929991] leading-tight">
+                        <p className="text-[10px] text-[#94A3B8] leading-tight">
                           {step.description}
                         </p>
                       )}
                     </div>
 
                     {!isLast && (
-                      <div className="flex items-center text-[#C4FF4D]/60 shrink-0 px-1">
-                        <span className="w-4 h-[1px] bg-[#C4FF4D]/40 hidden sm:block" />
+                      <div className="flex items-center text-[#22D3EE]/60 shrink-0 px-1">
+                        <span className="w-4 h-[1px] bg-[#22D3EE]/40 hidden sm:block" />
                         <span className="font-mono text-xs font-bold">→</span>
                       </div>
                     )}
@@ -159,14 +159,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-7 space-y-8">
             <Card variant="surface" showCornerTicks cornerLabel="MODULE_RESPONSIBILITIES">
-              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#C4FF4D]">
+              <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#22D3EE]">
                 <Server className="w-4 h-4" />
                 <span>ENGINEERING RESPONSIBILITIES & IMPLEMENTATION</span>
               </div>
               <ul className="space-y-3">
                 {project.keyResponsibilities.map((resp, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-[#F4F5F1] leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#C4FF4D] shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#F8FAFC] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
                     <span>{resp}</span>
                   </li>
                 ))}
@@ -177,14 +177,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="lg:col-span-5 space-y-8">
             {project.features && (
               <Card variant="surface" cornerLabel="SYSTEM_CAPABILITIES">
-                <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#C4FF4D]">
+                <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#22D3EE]">
                   <ShieldCheck className="w-4 h-4" />
                   <span>KEY SYSTEM CAPABILITIES</span>
                 </div>
                 <ul className="space-y-3">
                   {project.features.map((feat, i) => (
-                    <li key={i} className="text-xs text-[#929991] leading-relaxed flex items-start gap-2">
-                      <span className="text-[#C4FF4D] font-mono mt-0.5">›</span>
+                    <li key={i} className="text-xs text-[#94A3B8] leading-relaxed flex items-start gap-2">
+                      <span className="text-[#22D3EE] font-mono mt-0.5">›</span>
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -194,14 +194,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             {project.highlights && (
               <Card variant="elevated" cornerLabel="METRICS_HIGHLIGHTS">
-                <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#C4FF4D]">
+                <div className="flex items-center gap-2 mb-4 font-mono text-xs text-[#22D3EE]">
                   <Cpu className="w-4 h-4" />
                   <span>ENGINEERING HIGHLIGHTS</span>
                 </div>
                 <ul className="space-y-3">
                   {project.highlights.map((h, i) => (
-                    <li key={i} className="text-xs text-[#F4F5F1] leading-relaxed flex items-start gap-2">
-                      <span className="text-[#C4FF4D] font-mono mt-0.5">•</span>
+                    <li key={i} className="text-xs text-[#F8FAFC] leading-relaxed flex items-start gap-2">
+                      <span className="text-[#22D3EE] font-mono mt-0.5">•</span>
                       <span>{h}</span>
                     </li>
                   ))}
@@ -215,7 +215,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             href="/work"
-            className="font-mono text-xs uppercase text-[#929991] hover:text-[#F4F5F1] transition-colors"
+            className="font-mono text-xs uppercase text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
           >
             ← View All Case Studies
           </Link>

@@ -58,7 +58,7 @@ export function TypingText({
       <span>{currentText}</span>
       <span
         className={cn(
-          "inline-block w-[2px] h-[1em] ml-1 bg-[#C4FF4D] animate-[pulse_1s_infinite]",
+          "inline-block w-[2px] h-[1em] ml-1 bg-[#22D3EE] animate-[pulse_1s_infinite]",
           cursorClassName
         )}
       />
